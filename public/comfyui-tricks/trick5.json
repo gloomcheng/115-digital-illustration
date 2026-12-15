@@ -1,0 +1,1095 @@
+{
+  "id": "class-153",
+  "revision": 0,
+  "last_node_id": 153,
+  "last_link_id": 48,
+  "nodes": [
+    {
+      "id": 28,
+      "type": "UNETLoader",
+      "pos": [-1500, 960],
+      "size": [340, 90],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [1],
+          "slot_index": 0
+        }
+      ],
+      "title": "畫圖模型（不用動）",
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": ["z_image_turbo_bf16.safetensors", "default"]
+    },
+    {
+      "id": 30,
+      "type": "CLIPLoader",
+      "pos": [-1500, 1100],
+      "size": [340, 120],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [4, 14, 24, 34],
+          "slot_index": 0
+        }
+      ],
+      "title": "讀懂文字的模型（不用動）",
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": ["qwen_3_4b.safetensors", "lumina2", "default"]
+    },
+    {
+      "id": 29,
+      "type": "VAELoader",
+      "pos": [-1500, 1270],
+      "size": [340, 70],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [11, 21, 31, 41],
+          "slot_index": 0
+        }
+      ],
+      "title": "把結果變成圖片（不用動）",
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": ["ae.safetensors"]
+    },
+    {
+      "id": 11,
+      "type": "ModelSamplingAuraFlow",
+      "pos": [-1500, 1390],
+      "size": [340, 70],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [6, 16, 26, 36],
+          "slot_index": 0
+        }
+      ],
+      "title": "模型設定（不用動）",
+      "properties": {
+        "Node name for S&R": "ModelSamplingAuraFlow"
+      },
+      "widgets_values": [3, "flow"]
+    },
+    {
+      "id": 13,
+      "type": "EmptySD3LatentImage",
+      "pos": [-1080, 900],
+      "size": [300, 130],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [9, 19, 29, 39],
+          "slot_index": 0
+        }
+      ],
+      "title": "每頁多大",
+      "properties": {
+        "Node name for S&R": "EmptySD3LatentImage"
+      },
+      "widgets_values": [768, 768, 1]
+    },
+    {
+      "id": 14,
+      "type": "PrimitiveStringMultiline",
+      "pos": [-1080, 160],
+      "size": [420, 260],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [2, 12, 22, 32],
+          "slot_index": 0
+        }
+      ],
+      "title": "角色卡：只寫這一次",
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "widgets_values": [
+        "小女孩小晴，七歲，圓臉，黑色齊耳短髮，鵝黃色連帽雨衣，紅色雨鞋，背著一個藍色小水壺。兒童繪本水彩插畫，暖色紙感，藍色墨線，柔和光線。"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 105,
+      "type": "StringConcatenate",
+      "pos": [-600, 160],
+      "size": [440, 230],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "string_a",
+          "type": "STRING",
+          "link": 2,
+          "widget": {
+            "name": "string_a"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [3],
+          "slot_index": 0
+        }
+      ],
+      "title": "第一頁　好像要下雨了",
+      "properties": {
+        "Node name for S&R": "StringConcatenate"
+      },
+      "widgets_values": ["", "站在家門口，抬頭看天空的烏雲，一隻手伸出去接雨滴", "\n這一頁："],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 100,
+      "type": "CLIPTextEncode",
+      "pos": [-600, 450],
+      "size": [210, 90],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 3,
+          "widget": {
+            "name": "text"
+          }
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [5, 7],
+          "slot_index": 0
+        }
+      ],
+      "title": "不用動",
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [""]
+    },
+    {
+      "id": 101,
+      "type": "ConditioningZeroOut",
+      "pos": [-370, 450],
+      "size": [210, 50],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [8],
+          "slot_index": 0
+        }
+      ],
+      "title": "不用動",
+      "properties": {
+        "Node name for S&R": "ConditioningZeroOut"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 102,
+      "type": "KSampler",
+      "pos": [-600, 590],
+      "size": [440, 250],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 6
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 7
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 8
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 9
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [10],
+          "slot_index": 0
+        }
+      ],
+      "title": "第 1 頁的種子",
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [77, "fixed", 8, 1, "res_multistep", "simple", 1.0],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 103,
+      "type": "VAEDecode",
+      "pos": [-600, 900],
+      "size": [210, 50],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 10
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 11
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [42],
+          "slot_index": 0
+        }
+      ],
+      "title": "不用動",
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 115,
+      "type": "StringConcatenate",
+      "pos": [-120, 160],
+      "size": [440, 230],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "string_a",
+          "type": "STRING",
+          "link": 12,
+          "widget": {
+            "name": "string_a"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [13],
+          "slot_index": 0
+        }
+      ],
+      "title": "第二頁　水坑是我的",
+      "properties": {
+        "Node name for S&R": "StringConcatenate"
+      },
+      "widgets_values": ["", "在巷子裡踩水坑，水花濺起來，笑得很開心", "\n這一頁："],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 110,
+      "type": "CLIPTextEncode",
+      "pos": [-120, 450],
+      "size": [210, 90],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 13,
+          "widget": {
+            "name": "text"
+          }
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 14
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [15, 17],
+          "slot_index": 0
+        }
+      ],
+      "title": "不用動",
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [""]
+    },
+    {
+      "id": 111,
+      "type": "ConditioningZeroOut",
+      "pos": [110, 450],
+      "size": [210, 50],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 15
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [18],
+          "slot_index": 0
+        }
+      ],
+      "title": "不用動",
+      "properties": {
+        "Node name for S&R": "ConditioningZeroOut"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 112,
+      "type": "KSampler",
+      "pos": [-120, 590],
+      "size": [440, 250],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 16
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 17
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 18
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 19
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [20],
+          "slot_index": 0
+        }
+      ],
+      "title": "第 2 頁的種子",
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [78, "fixed", 8, 1, "res_multistep", "simple", 1.0],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 113,
+      "type": "VAEDecode",
+      "pos": [-120, 900],
+      "size": [210, 50],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 20
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 21
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [43],
+          "slot_index": 0
+        }
+      ],
+      "title": "不用動",
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 125,
+      "type": "StringConcatenate",
+      "pos": [360, 160],
+      "size": [440, 230],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "string_a",
+          "type": "STRING",
+          "link": 22,
+          "widget": {
+            "name": "string_a"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [23],
+          "slot_index": 0
+        }
+      ],
+      "title": "第三頁　你也沒帶傘嗎",
+      "properties": {
+        "Node name for S&R": "StringConcatenate"
+      },
+      "widgets_values": ["", "蹲在屋簷下，和一隻淋濕的小橘貓對看", "\n這一頁："],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 120,
+      "type": "CLIPTextEncode",
+      "pos": [360, 450],
+      "size": [210, 90],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 23,
+          "widget": {
+            "name": "text"
+          }
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 24
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [25, 27],
+          "slot_index": 0
+        }
+      ],
+      "title": "不用動",
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [""]
+    },
+    {
+      "id": 121,
+      "type": "ConditioningZeroOut",
+      "pos": [590, 450],
+      "size": [210, 50],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 25
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [28],
+          "slot_index": 0
+        }
+      ],
+      "title": "不用動",
+      "properties": {
+        "Node name for S&R": "ConditioningZeroOut"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 122,
+      "type": "KSampler",
+      "pos": [360, 590],
+      "size": [440, 250],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 26
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 27
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 28
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 29
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [30],
+          "slot_index": 0
+        }
+      ],
+      "title": "第 3 頁的種子",
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [79, "fixed", 8, 1, "res_multistep", "simple", 1.0],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 123,
+      "type": "VAEDecode",
+      "pos": [360, 900],
+      "size": [210, 50],
+      "flags": {},
+      "order": 20,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 30
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 31
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [44],
+          "slot_index": 0
+        }
+      ],
+      "title": "不用動",
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 135,
+      "type": "StringConcatenate",
+      "pos": [840, 160],
+      "size": [440, 230],
+      "flags": {},
+      "order": 21,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "string_a",
+          "type": "STRING",
+          "link": 32,
+          "widget": {
+            "name": "string_a"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [33],
+          "slot_index": 0
+        }
+      ],
+      "title": "第四頁　一起回家",
+      "properties": {
+        "Node name for S&R": "StringConcatenate"
+      },
+      "widgets_values": ["", "抱著小橘貓走在回家的路上，雨停了，遠方有彩虹", "\n這一頁："],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 130,
+      "type": "CLIPTextEncode",
+      "pos": [840, 450],
+      "size": [210, 90],
+      "flags": {},
+      "order": 22,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 33,
+          "widget": {
+            "name": "text"
+          }
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 34
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [35, 37],
+          "slot_index": 0
+        }
+      ],
+      "title": "不用動",
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [""]
+    },
+    {
+      "id": 131,
+      "type": "ConditioningZeroOut",
+      "pos": [1070, 450],
+      "size": [210, 50],
+      "flags": {},
+      "order": 23,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 35
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [38],
+          "slot_index": 0
+        }
+      ],
+      "title": "不用動",
+      "properties": {
+        "Node name for S&R": "ConditioningZeroOut"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 132,
+      "type": "KSampler",
+      "pos": [840, 590],
+      "size": [440, 250],
+      "flags": {},
+      "order": 24,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 36
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 37
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 38
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 39
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [40],
+          "slot_index": 0
+        }
+      ],
+      "title": "第 4 頁的種子",
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [80, "fixed", 8, 1, "res_multistep", "simple", 1.0],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 133,
+      "type": "VAEDecode",
+      "pos": [840, 900],
+      "size": [210, 50],
+      "flags": {},
+      "order": 25,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 40
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 41
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [45],
+          "slot_index": 0
+        }
+      ],
+      "title": "不用動",
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 150,
+      "type": "ImageStitch",
+      "pos": [1360, 160],
+      "size": [280, 170],
+      "flags": {},
+      "order": 26,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image1",
+          "type": "IMAGE",
+          "link": 42
+        },
+        {
+          "name": "image2",
+          "type": "IMAGE",
+          "link": 43
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [46],
+          "slot_index": 0
+        }
+      ],
+      "title": "拼起來（不用動）",
+      "properties": {
+        "Node name for S&R": "ImageStitch"
+      },
+      "widgets_values": ["right", true, 16, "white"]
+    },
+    {
+      "id": 151,
+      "type": "ImageStitch",
+      "pos": [1360, 370],
+      "size": [280, 170],
+      "flags": {},
+      "order": 27,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image1",
+          "type": "IMAGE",
+          "link": 44
+        },
+        {
+          "name": "image2",
+          "type": "IMAGE",
+          "link": 45
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [47],
+          "slot_index": 0
+        }
+      ],
+      "title": "拼起來（不用動）",
+      "properties": {
+        "Node name for S&R": "ImageStitch"
+      },
+      "widgets_values": ["right", true, 16, "white"]
+    },
+    {
+      "id": 152,
+      "type": "ImageStitch",
+      "pos": [1360, 580],
+      "size": [280, 170],
+      "flags": {},
+      "order": 28,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image1",
+          "type": "IMAGE",
+          "link": 46
+        },
+        {
+          "name": "image2",
+          "type": "IMAGE",
+          "link": 47
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [48],
+          "slot_index": 0
+        }
+      ],
+      "title": "拼起來（不用動）",
+      "properties": {
+        "Node name for S&R": "ImageStitch"
+      },
+      "widgets_values": ["down", true, 16, "white"]
+    },
+    {
+      "id": 9,
+      "type": "SaveImage",
+      "pos": [1690, 160],
+      "size": [860, 900],
+      "flags": {},
+      "order": 29,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 48
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "title": "四頁繪本",
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": ["trick5/book"],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 153,
+      "type": "MarkdownNote",
+      "pos": [-1500, 160],
+      "size": [390, 720],
+      "flags": {},
+      "order": 30,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "先看這裡",
+      "properties": {},
+      "widgets_values": [
+        "## 密技 5　角色寫一次，四頁一起換\n\n**你會看到什麼：** 按一次，出四頁同一個角色的繪本。\n\n1. 按「執行」，等四頁拼好。\n2. 到「角色卡」，把鵝黃色雨衣改成**綠色雨衣**，再按一次。四頁全部換裝。\n3. 改回來。這次只改第 3 頁的句子，再按一次。**只有第 3 頁重算。**\n\n**為什麼：** 角色卡只有一張，接到四頁。\n改一個地方，四頁跟著改。這就是你和一張一張聊天生圖的差別。\n\n**要自己檢查：** AI 不保證四張臉一樣。\n拿角色卡一項一項對：頭髮、雨衣、雨鞋、水壺。少了哪個就圈起來。"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    }
+  ],
+  "links": [
+    [1, 28, 0, 11, 0, "MODEL"],
+    [2, 14, 0, 105, 0, "STRING"],
+    [3, 105, 0, 100, 0, "STRING"],
+    [4, 30, 0, 100, 1, "CLIP"],
+    [5, 100, 0, 101, 0, "CONDITIONING"],
+    [6, 11, 0, 102, 0, "MODEL"],
+    [7, 100, 0, 102, 1, "CONDITIONING"],
+    [8, 101, 0, 102, 2, "CONDITIONING"],
+    [9, 13, 0, 102, 3, "LATENT"],
+    [10, 102, 0, 103, 0, "LATENT"],
+    [11, 29, 0, 103, 1, "VAE"],
+    [12, 14, 0, 115, 0, "STRING"],
+    [13, 115, 0, 110, 0, "STRING"],
+    [14, 30, 0, 110, 1, "CLIP"],
+    [15, 110, 0, 111, 0, "CONDITIONING"],
+    [16, 11, 0, 112, 0, "MODEL"],
+    [17, 110, 0, 112, 1, "CONDITIONING"],
+    [18, 111, 0, 112, 2, "CONDITIONING"],
+    [19, 13, 0, 112, 3, "LATENT"],
+    [20, 112, 0, 113, 0, "LATENT"],
+    [21, 29, 0, 113, 1, "VAE"],
+    [22, 14, 0, 125, 0, "STRING"],
+    [23, 125, 0, 120, 0, "STRING"],
+    [24, 30, 0, 120, 1, "CLIP"],
+    [25, 120, 0, 121, 0, "CONDITIONING"],
+    [26, 11, 0, 122, 0, "MODEL"],
+    [27, 120, 0, 122, 1, "CONDITIONING"],
+    [28, 121, 0, 122, 2, "CONDITIONING"],
+    [29, 13, 0, 122, 3, "LATENT"],
+    [30, 122, 0, 123, 0, "LATENT"],
+    [31, 29, 0, 123, 1, "VAE"],
+    [32, 14, 0, 135, 0, "STRING"],
+    [33, 135, 0, 130, 0, "STRING"],
+    [34, 30, 0, 130, 1, "CLIP"],
+    [35, 130, 0, 131, 0, "CONDITIONING"],
+    [36, 11, 0, 132, 0, "MODEL"],
+    [37, 130, 0, 132, 1, "CONDITIONING"],
+    [38, 131, 0, 132, 2, "CONDITIONING"],
+    [39, 13, 0, 132, 3, "LATENT"],
+    [40, 132, 0, 133, 0, "LATENT"],
+    [41, 29, 0, 133, 1, "VAE"],
+    [42, 103, 0, 150, 0, "IMAGE"],
+    [43, 113, 0, 150, 1, "IMAGE"],
+    [44, 123, 0, 151, 0, "IMAGE"],
+    [45, 133, 0, 151, 1, "IMAGE"],
+    [46, 150, 0, 152, 0, "IMAGE"],
+    [47, 151, 0, 152, 1, "IMAGE"],
+    [48, 152, 0, 9, 0, "IMAGE"]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "密技 5：角色寫一次，四頁一起換",
+      "bounding": [-1520, 100, 4090, 1330],
+      "color": "#3f789e",
+      "font_size": 28,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.6,
+      "offset": [1640, 20]
+    }
+  },
+  "version": 0.4
+}

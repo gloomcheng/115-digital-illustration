@@ -1,0 +1,273 @@
+---
+import Layout from '../../layouts/Layout.astro'
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '')
+const btn =
+  'cursor-pointer rounded-full border-2 border-ink bg-white px-5 py-2 font-bold text-ink disabled:cursor-default disabled:opacity-40 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-coral/50'
+const btnMain =
+  'cursor-pointer rounded-full border-2 border-ink bg-ink px-5 py-2 font-bold text-paper disabled:cursor-default disabled:opacity-40 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-coral/50'
+const h2 = 'mt-14 text-[clamp(1.8rem,3.4vw,2.5rem)] font-extrabold leading-tight text-ink'
+const canvasCls = 'block h-auto w-full rounded-lg border-2 border-ink bg-sky'
+---
+
+<Layout title="圖片裡藏了什麼" description="親眼看 PNG 裡的 ComfyUI 配方，和藏在像素裡的浮水印">
+  <main class="mx-auto max-w-6xl px-5 pb-20 pt-12 text-lg leading-8 sm:px-10" data-sample={`${base}/comfyui-tricks/trick1-recipe.png`} id="see-inside">
+    <p class="font-mono text-xs font-bold tracking-[.18em] text-blue">工具怎麼選 / <a href={`${base}/tool-lab/comfyui#t1`} class="underline">ComfyUI 密技 1</a></p>
+    <h1 class="mt-3 text-[clamp(2.3rem,5vw,4rem)] font-extrabold leading-tight text-ink">圖片裡藏了什麼？</h1>
+    <p class="mt-2">圖片只在你這台電腦上讀取，不會上傳。</p>
+
+    <div id="drop" class="mt-6 rounded-xl border-[3px] border-dashed border-ink p-5">
+      <label for="file"><b>把 ComfyUI 的 PNG 拖到這裡</b>，或選一個檔案：</label>
+      <div class="mt-3 flex flex-wrap items-center gap-3">
+        <input type="file" id="file" accept="image/*" class="max-w-full rounded-lg border-2 border-ink bg-white px-3 py-1" />
+        <button id="sample" type="button" class={btnMain}>用範例圖</button>
+      </div>
+    </div>
+
+    <h2 class={h2}>一、配方：寫在檔案裡的文字</h2>
+    <div class="mt-5 grid items-start gap-6 md:grid-cols-2">
+      <figure class="min-w-0">
+        <canvas id="pic" width="1024" height="1024" role="img" aria-label="目前選擇的圖片" class={canvasCls}></canvas>
+        <figcaption id="name" class="mt-2 text-base">還沒有圖片</figcaption>
+      </figure>
+      <div class="min-w-0" aria-live="polite">
+        <p id="state" class="text-2xl font-extrabold">先放一張圖</p>
+        <div id="recipe"></div>
+      </div>
+    </div>
+    <div class="mt-4 flex flex-wrap gap-3">
+      <button id="jpg" type="button" class={btn} disabled>轉成 JPG 再看一次</button>
+      <button id="back" type="button" class={btn} disabled>回到原檔</button>
+    </div>
+
+    <h2 class={h2}>二、浮水印：寫在像素裡的記號</h2>
+    <p class="mt-2">在圖裡藏一句話。藏好之後，用眼睛找找看。</p>
+    <div class="mt-3 flex flex-wrap items-center gap-3">
+      <label for="msg" class="font-bold">要藏的字</label>
+      <input id="msg" maxlength="12" value="小晴是我畫的" class="max-w-full rounded-lg border-2 border-ink bg-white px-3 py-1" />
+      <button id="hide" type="button" class={btnMain} disabled>藏進去</button>
+      <button id="reveal" type="button" class={btn} disabled>顯示浮水印</button>
+      <button id="wjpg" type="button" class={btn} disabled>轉成 JPG 再顯示</button>
+    </div>
+    <div class="mt-5 grid items-start gap-6 md:grid-cols-2">
+      <figure class="min-w-0">
+        <canvas id="before" width="1024" height="1024" role="img" aria-label="藏字之前的圖片" class={canvasCls}></canvas>
+        <figcaption class="mt-2 text-base">藏字之前</figcaption>
+      </figure>
+      <figure class="min-w-0">
+        <canvas id="after" width="1024" height="1024" role="img" aria-label="藏字之後的圖片或浮水印圖" class={canvasCls}></canvas>
+        <figcaption id="wcap" class="mt-2 text-base" aria-live="polite">藏字之後</figcaption>
+      </figure>
+    </div>
+    <p class="mt-5 max-w-3xl">做法：每個像素的藍色是 0 到 255 的數字。有字的地方改成單數，沒字的地方改成雙數，最多只差 1，眼睛看不出來。「顯示浮水印」把單數塗黑、雙數塗白。</p>
+    <p class="mt-3 max-w-3xl">
+      這是課堂示範用的簡單浮水印，轉一次 JPG 就壞了。Google 的 SynthID 也藏在像素裡，眼睛看不到，要用 Google 的工具驗：把圖傳進 Gemini，問它「這張圖是 Google AI 做的嗎？」（<a href="https://support.google.com/gemini/answer/16722517" target="_blank" rel="noreferrer" class="font-bold text-blue underline">Google 說明頁</a>，2026-12-16）。沒驗到，也可能是別家 AI 畫的。
+    </p>
+    <p class="mt-6 max-w-3xl rounded-xl border-2 border-ink bg-sky p-5"><b>想一想：</b>配方方便別人接著做，浮水印用來查來源。交稿給客戶時，你想留下哪一個？</p>
+  </main>
+</Layout>
+
+<script>
+  const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T
+  const canvas = (id: string) => $<HTMLCanvasElement>(id)
+  const ctx = (id: string) => canvas(id).getContext('2d', { willReadFrequently: true }) as CanvasRenderingContext2D
+  const button = (id: string) => $<HTMLButtonElement>(id)
+  let original: Blob | null = null
+  let originalName = ''
+  let marked: ImageData | null = null
+
+  async function inflate(bytes: Uint8Array<ArrayBuffer>) {
+    const s = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate'))
+    return new Uint8Array(await new Response(s).arrayBuffer())
+  }
+
+  // Read tEXt / zTXt / iTXt chunks from a PNG file.
+  async function readPngText(buffer: ArrayBuffer) {
+    const b = new Uint8Array(buffer)
+    const v = new DataView(buffer)
+    const out: Record<string, string> = {}
+    if (b.length < 8 || v.getUint32(0) !== 0x89504e47) return out
+    const latin = new TextDecoder('latin1')
+    const utf8 = new TextDecoder()
+    for (let i = 8; i + 12 <= b.length; ) {
+      const n = v.getUint32(i)
+      const type = latin.decode(b.subarray(i + 4, i + 8))
+      const d = b.subarray(i + 8, i + 8 + n)
+      i += 12 + n
+      const z = d.indexOf(0)
+      if (z < 1) continue
+      const key = latin.decode(d.subarray(0, z))
+      if (type === 'tEXt') out[key] = latin.decode(d.subarray(z + 1))
+      if (type === 'zTXt') out[key] = latin.decode(await inflate(d.subarray(z + 2)))
+      if (type === 'iTXt') {
+        const lang = d.indexOf(0, z + 3)
+        const text = d.indexOf(0, lang + 1) + 1
+        out[key] = utf8.decode(d[z + 1] ? await inflate(d.subarray(text)) : d.subarray(text))
+      }
+    }
+    return out
+  }
+
+  function add(title: string, text: string, raw = false) {
+    const h = document.createElement('h3')
+    const p = document.createElement('pre')
+    h.textContent = title
+    h.className = 'mt-4 text-xl font-extrabold text-ink'
+    p.textContent = text
+    p.className = raw
+      ? 'mt-1 max-h-64 overflow-auto rounded-lg border border-ink/30 bg-white p-3 font-mono text-sm leading-6'
+      : 'mt-1 whitespace-pre-wrap break-words rounded-lg border border-ink/30 bg-white p-3 font-sans text-lg leading-8'
+    if (raw) p.tabIndex = 0
+    $('recipe').append(h, p)
+  }
+
+  type Node = { inputs?: Record<string, unknown> }
+  function showRecipe(meta: Record<string, string>) {
+    $('recipe').replaceChildren()
+    let nodes: Node[] | null = null
+    try {
+      nodes = Object.values(JSON.parse(meta.prompt) as Record<string, Node>)
+    } catch {
+      nodes = null
+    }
+    const state = $('state')
+    state.classList.toggle('text-[#b8402a]', !nodes)
+    if (!nodes) {
+      state.textContent = '沒有找到 ComfyUI 配方'
+      return
+    }
+    state.textContent = `找到配方：${nodes.length} 個節點`
+    const list = nodes
+    const pick = (...keys: string[]) => [
+      ...new Set(list.flatMap((n) => keys.map((k) => n.inputs?.[k])).filter((x) => (typeof x === 'string' || typeof x === 'number') && x !== '')),
+    ]
+    const words = pick('text', 'value', 'string_a', 'string_b').filter((x) => typeof x === 'string')
+    if (words.length) add('提示詞', words.join('\n\n'))
+    const facts: [string, unknown[]][] = [
+      ['種子', pick('seed', 'noise_seed')],
+      ['步數', pick('steps')],
+      ['模型', pick('unet_name', 'ckpt_name')],
+    ]
+    add('設定', facts.filter((f) => f[1].length).map((f) => `${f[0]}：${f[1].join('、')}`).join('\n'))
+    add('檔案裡的原文', JSON.stringify(JSON.parse(meta.prompt), null, 1), true)
+  }
+
+  const toJpeg = (c: HTMLCanvasElement) => new Promise<Blob>((r) => c.toBlob((b) => r(b as Blob), 'image/jpeg', 0.9))
+
+  async function draw(id: string, blob: Blob) {
+    const bmp = await createImageBitmap(blob)
+    const c = canvas(id)
+    c.width = bmp.width
+    c.height = bmp.height
+    const g = ctx(id)
+    g.fillStyle = '#fff'
+    g.fillRect(0, 0, c.width, c.height)
+    g.drawImage(bmp, 0, 0)
+  }
+
+  async function show(blob: Blob, name: string) {
+    await draw('pic', blob)
+    $('name').textContent = `${name}（${Math.round(blob.size / 1024).toLocaleString()} KB）`
+    showRecipe(await readPngText(await blob.arrayBuffer()))
+  }
+
+  async function load(blob: Blob, name: string) {
+    try {
+      await show(blob, name)
+    } catch {
+      $('state').classList.add('text-[#b8402a]')
+      $('state').textContent = '打不開這個檔案，請換一張 PNG 或 JPG'
+      return
+    }
+    original = blob
+    originalName = name
+    marked = null
+    await draw('before', blob)
+    await draw('after', blob)
+    $('wcap').textContent = '還沒藏字'
+    button('jpg').disabled = button('hide').disabled = false
+    button('back').disabled = button('reveal').disabled = button('wjpg').disabled = true
+  }
+
+  function hideText() {
+    const { width: w, height: h } = canvas('before')
+    const m = new OffscreenCanvas(w, h).getContext('2d') as OffscreenCanvasRenderingContext2D
+    const text = $<HTMLInputElement>('msg').value.trim() || '115'
+    let size = h / 5
+    const font = () => {
+      m.font = `bold ${size}px "PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif`
+    }
+    font()
+    size = Math.min(size, (size * w * 0.9) / m.measureText(text).width)
+    font()
+    m.textAlign = 'center'
+    m.textBaseline = 'middle'
+    for (const y of [0.2, 0.5, 0.8]) m.fillText(text, w / 2, h * y)
+    const mask = m.getImageData(0, 0, w, h).data
+    const img = ctx('before').getImageData(0, 0, w, h)
+    const d = img.data
+    for (let i = 0; i < d.length; i += 4) d[i + 2] = (d[i + 2] & 254) | (mask[i + 3] > 127 ? 1 : 0)
+    canvas('after').width = w
+    canvas('after').height = h
+    ctx('after').putImageData(img, 0, 0)
+    marked = img
+    $('wcap').textContent = '藏字之後：看得出來嗎？'
+    button('reveal').disabled = button('wjpg').disabled = false
+  }
+
+  function revealFrom(img: ImageData) {
+    const out = new ImageData(img.width, img.height)
+    for (let i = 0; i < out.data.length; i += 4) {
+      out.data.fill(img.data[i + 2] & 1 ? 20 : 255, i, i + 3)
+      out.data[i + 3] = 255
+    }
+    ctx('after').putImageData(out, 0, 0)
+  }
+
+  $<HTMLInputElement>('file').onchange = (e) => {
+    const f = (e.target as HTMLInputElement).files?.[0]
+    if (f) load(f, f.name)
+  }
+  button('sample').onclick = async () => {
+    const res = await fetch($('see-inside').dataset.sample as string)
+    load(await res.blob(), '密技 1 範例.png')
+  }
+  button('jpg').onclick = async () => {
+    if (!original) return
+    await draw('pic', original)
+    await show(await toJpeg(canvas('pic')), '轉成 JPG 之後')
+    button('back').disabled = false
+  }
+  button('back').onclick = () => {
+    if (original) show(original, originalName)
+    button('back').disabled = true
+  }
+  button('hide').onclick = hideText
+  button('reveal').onclick = () => {
+    if (!marked) return
+    revealFrom(marked)
+    $('wcap').textContent = '浮水印現形：黑色是單數，白色是雙數'
+  }
+  button('wjpg').onclick = async () => {
+    if (!marked) return
+    ctx('after').putImageData(marked, 0, 0)
+    await draw('after', await toJpeg(canvas('after')))
+    const c = canvas('after')
+    revealFrom(ctx('after').getImageData(0, 0, c.width, c.height))
+    $('wcap').textContent = '轉成 JPG 之後再顯示：藍色的單雙數被打亂了'
+  }
+  // The whole window accepts drops so a near miss does not navigate away.
+  window.addEventListener('dragover', (e: DragEvent) => {
+    e.preventDefault()
+    $('drop').classList.add('bg-sun')
+  })
+  window.addEventListener('dragleave', (e: DragEvent) => {
+    if (!e.relatedTarget) $('drop').classList.remove('bg-sun')
+  })
+  window.addEventListener('drop', (e: DragEvent) => {
+    e.preventDefault()
+    $('drop').classList.remove('bg-sun')
+    const f = e.dataTransfer?.files[0]
+    if (f) load(f, f.name)
+  })
+</script>

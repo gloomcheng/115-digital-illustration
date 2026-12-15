@@ -1,0 +1,131 @@
+---
+import { claudeCards, comfyIntro, comfyRights, comfyStart, tricks } from '../../data/comfyui-tricks'
+import Layout from '../../layouts/Layout.astro'
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '')
+const href = (url: string) => (url.startsWith('/') ? `${base}${url}` : url)
+const gridCols = { 2: 'md:grid-cols-2', 3: 'md:grid-cols-3' } as const
+const nav = [
+  { href: '#start', label: '登入' },
+  ...tricks.map((t) => ({ href: `#${t.id}`, label: `${t.number} ${t.title}` })),
+  { href: `#${claudeCards.id}`, label: '請 Claude 幫忙' },
+  { href: `#${comfyRights.id}`, label: '能不能拿去賣' },
+]
+const section = 'scroll-mt-32 border-b border-ink/15 py-14'
+const h2 = 'text-[clamp(1.9rem,3.6vw,2.7rem)] font-extrabold leading-tight text-ink'
+const h3 = 'mt-7 text-xl font-extrabold text-ink'
+const askBox = 'mt-6 max-w-3xl rounded-xl border-2 border-ink bg-sky p-5 text-lg leading-8'
+const linkCls =
+  'ink-link font-bold text-blue underline decoration-2 underline-offset-4 hover:decoration-coral'
+---
+
+<Layout title="ComfyUI 六個一點就通的密技" description={comfyIntro.lead}>
+  <main class="text-lg leading-8">
+    <header class="mx-auto max-w-6xl px-5 pt-14 sm:px-10">
+      <p class="font-mono text-xs font-bold tracking-[.18em] text-blue">{comfyIntro.eyebrow}</p>
+      <h1 class="mt-4 text-[clamp(2.4rem,5.4vw,4.4rem)] font-extrabold leading-[1.08] text-ink">{comfyIntro.title}</h1>
+      <p class="mt-5 max-w-2xl text-xl leading-9">{comfyIntro.lead}</p>
+    </header>
+
+    <nav aria-label={comfyIntro.navLabel} class="sticky top-[4.6rem] z-40 mt-8 border-y-2 border-ink bg-paper/95 backdrop-blur">
+      <div class="mx-auto flex max-w-6xl flex-wrap gap-x-5 gap-y-1 px-5 py-2 text-base font-bold sm:px-10">
+        {nav.map((item) => <a href={item.href} class="text-blue hover:text-coral">{item.label}</a>)}
+      </div>
+    </nav>
+
+    <div class="mx-auto max-w-6xl px-5 sm:px-10">
+      <section id="start" class={section}>
+        <h2 class={h2}>{comfyStart.title}</h2>
+        <ol class="mt-4 max-w-3xl list-decimal pl-6">{comfyStart.steps.map((s) => <li>{s}</li>)}</ol>
+        <figure class="mt-6">
+          <img src={href(comfyStart.figure.src)} alt={comfyStart.figure.alt} width="1400" height="788" loading="lazy" class="w-full rounded-lg border-2 border-ink" />
+          <figcaption class="mt-2 text-base">{comfyStart.figure.caption}</figcaption>
+        </figure>
+        <p class={askBox}>{comfyStart.note}</p>
+        <p class="mt-4 max-w-3xl">{comfyStart.shared}</p>
+        <h3 class={h3}>{comfyStart.downloadsTitle}</h3>
+        <p class="max-w-3xl">{comfyStart.downloadsLead}</p>
+        <p class="mt-2 flex flex-wrap gap-x-5">{comfyStart.downloads.map((d) => <a href={href(d.href)} download class={linkCls}>{d.label}</a>)}</p>
+      </section>
+
+      {
+        tricks.map((t) => (
+          <section id={t.id} class={section}>
+            <h2 class={h2}>密技 {t.number}　{t.title}</h2>
+            <p class="mt-3 inline text-2xl font-extrabold leading-[1.7] [background:linear-gradient(transparent_62%,var(--color-sun)_62%)]">{t.line}</p>
+            {t.blocks.map((b) => {
+              if (b.kind === 'figures')
+                return (
+                  <div class:list={['mt-6 grid gap-5', gridCols[b.cols]]}>
+                    {b.items.map((f) => (
+                      <figure>
+                        <img src={href(f.src)} alt={f.alt} loading="lazy" class="w-full rounded-lg border-2 border-ink bg-sky" />
+                        <figcaption class="mt-2 text-base leading-7">{f.caption}</figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                )
+              if (b.kind === 'steps')
+                return (
+                  <>
+                    <h3 class={h3}>{b.title}</h3>
+                    <ol class="mt-2 max-w-3xl list-decimal pl-6">{b.items.map((s) => <li>{s}</li>)}</ol>
+                  </>
+                )
+              if (b.kind === 'text')
+                return (
+                  <>
+                    {b.title && <h3 class={h3}>{b.title}</h3>}
+                    {b.paras.map((p) => <p class="mt-2 max-w-3xl">{p}</p>)}
+                  </>
+                )
+              if (b.kind === 'warn')
+                return (
+                  <p class="mt-4 max-w-3xl">
+                    <b class="text-[#b8402a]">{b.label}</b>
+                    {b.text}
+                  </p>
+                )
+              if (b.kind === 'link')
+                return (
+                  <p class="mt-3">
+                    <a href={href(b.href)} class={linkCls}>{b.label}</a>
+                  </p>
+                )
+              return (
+                <p class={askBox}>
+                  <b>{comfyIntro.askLabel}</b>
+                  {b.text}
+                </p>
+              )
+            })}
+          </section>
+        ))
+      }
+
+      <section id={claudeCards.id} class={section}>
+        <h2 class={h2}>{claudeCards.title}</h2>
+        {claudeCards.paras.map((p) => <p class="mt-3 max-w-3xl">{p}</p>)}
+        {
+          claudeCards.cards.map((c) => (
+            <>
+              <h3 class={h3}>{c.title}</h3>
+              <pre class="mt-2 max-w-3xl whitespace-pre-wrap rounded-lg border-2 border-ink/30 bg-white p-4 font-sans text-lg leading-8">{c.prompt}</pre>
+              {c.after && <p class="mt-2 max-w-3xl">{c.after}</p>}
+            </>
+          ))
+        }
+        <p class={askBox}><b>{comfyIntro.askLabel}</b>{claudeCards.ask}</p>
+      </section>
+
+      <section id={comfyRights.id} class:list={[section, 'border-b-0']}>
+        <h2 class={h2}>{comfyRights.title}</h2>
+        {comfyRights.paras.map((p) => <p class="mt-3 max-w-3xl">{p}</p>)}
+        <p class="mt-4 max-w-3xl text-base">
+          {comfyRights.sourcesLabel} {comfyRights.checkedAt}：
+          {comfyRights.sources.map((s, i) => <>{i > 0 && '、'}<a href={s.href} target="_blank" rel="noreferrer" class={linkCls}>{s.label}</a></>)}
+        </p>
+      </section>
+    </div>
+  </main>
+</Layout>

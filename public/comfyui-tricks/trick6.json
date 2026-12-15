@@ -1,0 +1,532 @@
+{
+  "id": "class-54",
+  "revision": 0,
+  "last_node_id": 54,
+  "last_link_id": 19,
+  "nodes": [
+    {
+      "id": 28,
+      "type": "UNETLoader",
+      "pos": [-1500, 960],
+      "size": [340, 90],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [1],
+          "slot_index": 0
+        }
+      ],
+      "title": "畫圖模型（不用動）",
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": ["z_image_turbo_bf16.safetensors", "default"]
+    },
+    {
+      "id": 30,
+      "type": "CLIPLoader",
+      "pos": [-1500, 1100],
+      "size": [340, 120],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [2],
+          "slot_index": 0
+        }
+      ],
+      "title": "讀懂文字的模型（不用動）",
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": ["qwen_3_4b.safetensors", "lumina2", "default"]
+    },
+    {
+      "id": 29,
+      "type": "VAELoader",
+      "pos": [-1500, 1270],
+      "size": [340, 70],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [9, 18],
+          "slot_index": 0
+        }
+      ],
+      "title": "把結果變成圖片（不用動）",
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": ["ae.safetensors"]
+    },
+    {
+      "id": 11,
+      "type": "ModelSamplingAuraFlow",
+      "pos": [-1500, 1390],
+      "size": [340, 70],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [4, 13],
+          "slot_index": 0
+        }
+      ],
+      "title": "模型設定（不用動）",
+      "properties": {
+        "Node name for S&R": "ModelSamplingAuraFlow"
+      },
+      "widgets_values": [3, "flow"]
+    },
+    {
+      "id": 13,
+      "type": "EmptySD3LatentImage",
+      "pos": [-1080, 900],
+      "size": [300, 130],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [7],
+          "slot_index": 0
+        }
+      ],
+      "title": "小圖 512，一次 4 張",
+      "properties": {
+        "Node name for S&R": "EmptySD3LatentImage"
+      },
+      "widgets_values": [512, 512, 4],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 40,
+      "type": "CLIPTextEncode",
+      "pos": [-1080, 160],
+      "size": [420, 280],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [3, 5, 14],
+          "slot_index": 0
+        }
+      ],
+      "title": "你要畫什麼",
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "小女孩小晴，七歲，圓臉，黑色齊耳短髮，鵝黃色連帽雨衣，紅色雨鞋，背著一個藍色小水壺，坐在圖書館地板上看書，身邊堆滿繪本，窗外下雨。兒童繪本水彩插畫，暖色紙感，藍色墨線，柔和光線。"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 41,
+      "type": "ConditioningZeroOut",
+      "pos": [-1080, 500],
+      "size": [220, 50],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [6, 15],
+          "slot_index": 0
+        }
+      ],
+      "title": "不用動",
+      "properties": {
+        "Node name for S&R": "ConditioningZeroOut"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 42,
+      "type": "KSampler",
+      "pos": [-620, 160],
+      "size": [310, 250],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 4
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 5
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 6
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [8, 11],
+          "slot_index": 0
+        }
+      ],
+      "title": "海選：種子",
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [77, "fixed", 8, 1, "res_multistep", "simple", 1.0],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 43,
+      "type": "VAEDecode",
+      "pos": [-620, 480],
+      "size": [200, 50],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 8
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 9
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [10],
+          "slot_index": 0
+        }
+      ],
+      "title": "變成圖片",
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 9,
+      "type": "SaveImage",
+      "pos": [-270, 160],
+      "size": [560, 620],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "title": "四張草稿：挑一張",
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": ["trick6/draft"],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 50,
+      "type": "LatentFromBatch",
+      "pos": [330, 160],
+      "size": [300, 100],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 11
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [12],
+          "slot_index": 0
+        }
+      ],
+      "title": "挑第幾張？從 0 開始數",
+      "properties": {
+        "Node name for S&R": "LatentFromBatch"
+      },
+      "widgets_values": [0, 1],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 51,
+      "type": "LatentUpscaleBy",
+      "pos": [330, 320],
+      "size": [300, 100],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 12
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [16],
+          "slot_index": 0
+        }
+      ],
+      "title": "放大 2 倍",
+      "properties": {
+        "Node name for S&R": "LatentUpscaleBy"
+      },
+      "widgets_values": ["bislerp", 2.0]
+    },
+    {
+      "id": 52,
+      "type": "KSampler",
+      "pos": [330, 480],
+      "size": [310, 250],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 13
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 14
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 15
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 16
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [17],
+          "slot_index": 0
+        }
+      ],
+      "title": "只精修這一張",
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [77, "fixed", 8, 1, "res_multistep", "simple", 0.6],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 53,
+      "type": "VAEDecode",
+      "pos": [330, 790],
+      "size": [200, 50],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 17
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 18
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [19],
+          "slot_index": 0
+        }
+      ],
+      "title": "變成圖片",
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 10,
+      "type": "SaveImage",
+      "pos": [690, 160],
+      "size": [760, 820],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 19
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "title": "完稿 1024",
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": ["trick6/final"],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 54,
+      "type": "MarkdownNote",
+      "pos": [-1500, 160],
+      "size": [390, 720],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "先看這裡",
+      "properties": {},
+      "widgets_values": [
+        "## 密技 6　小圖海選，大圖精修\n\n**你會看到什麼：** 先花小錢看四個方向，只把贏的那張做大。\n\n1. 按「執行」，先出四張小圖，再出一張大圖。\n2. 看四張小圖，挑你要的。\n3. 在「挑第幾張」填號碼。第一張填 **0**，第二張填 **1**。\n4. 再按「執行」。四張小圖不重算，只重做大圖。\n\n**為什麼：** 先決定方向，再花時間做細節。\n接案也是這樣：先給客戶看草稿，選定了才完稿。\n\n**要留意：** 放大那一步會重畫細節，手和臉可能和草稿不同。把藍色格子的 denoise 調低，就比較像草稿。"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    }
+  ],
+  "links": [
+    [1, 28, 0, 11, 0, "MODEL"],
+    [2, 30, 0, 40, 0, "CLIP"],
+    [3, 40, 0, 41, 0, "CONDITIONING"],
+    [4, 11, 0, 42, 0, "MODEL"],
+    [5, 40, 0, 42, 1, "CONDITIONING"],
+    [6, 41, 0, 42, 2, "CONDITIONING"],
+    [7, 13, 0, 42, 3, "LATENT"],
+    [8, 42, 0, 43, 0, "LATENT"],
+    [9, 29, 0, 43, 1, "VAE"],
+    [10, 43, 0, 9, 0, "IMAGE"],
+    [11, 42, 0, 50, 0, "LATENT"],
+    [12, 50, 0, 51, 0, "LATENT"],
+    [13, 11, 0, 52, 0, "MODEL"],
+    [14, 40, 0, 52, 1, "CONDITIONING"],
+    [15, 41, 0, 52, 2, "CONDITIONING"],
+    [16, 51, 0, 52, 3, "LATENT"],
+    [17, 52, 0, 53, 0, "LATENT"],
+    [18, 29, 0, 53, 1, "VAE"],
+    [19, 53, 0, 10, 0, "IMAGE"]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "密技 6：小圖海選，大圖精修",
+      "bounding": [-1520, 100, 3000, 1330],
+      "color": "#3f789e",
+      "font_size": 28,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.6,
+      "offset": [1640, 20]
+    }
+  },
+  "version": 0.4
+}
