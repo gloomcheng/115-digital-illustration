@@ -259,3 +259,16 @@ details {
 .src {
   font-size: 17px;
 }
+
+.go {
+  display: inline-block;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+  padding: 9px 22px;
+  border-radius: 4px;
+}
+.answer {
+  max-width: 46em;
+  margin: 16px 0;
+}
