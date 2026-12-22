@@ -1,0 +1,75 @@
+{
+  "title": "小藍的雨天（課堂建構範例）",
+  "note": "Constructed classroom example. Placeholder pages only; real illustration prompts are generated in the Colab notebook.",
+  "pageWidth": 1600,
+  "pageHeight": 900,
+  "fps": 30,
+  "pageDurationSec": 3,
+  "transitionSec": 0.5,
+  "pages": [
+    {
+      "page": 1,
+      "caption": "放學前，天空先暗了下來。",
+      "imagePrompt": "warm paper texture, medium blue ink linework, pale sky, a school gate under gathering clouds, wide shot, no text",
+      "motion": "slow zoom in toward the school gate, rain starts to fall",
+      "image": "out/pages/page-01.png",
+      "fallback": "out/placeholders/page-01.png"
+    },
+    {
+      "page": 2,
+      "caption": "小藍沒帶傘，只好站在屋簷下等。",
+      "imagePrompt": "a child in a yellow raincoat waiting under a shop awning, blue and orange contrast, cinematic youth mood, medium shot, no text",
+      "motion": "static camera, rain streaks, slight head turn",
+      "image": "out/pages/page-02.png",
+      "fallback": "out/placeholders/page-02.png"
+    },
+    {
+      "page": 3,
+      "caption": "雨打在水溝蓋上，溅出一圈一圈的光。",
+      "imagePrompt": "close up of rain hitting a metal grate, blue light reflections, detailed wet texture, extreme close up, no text",
+      "motion": "ripples expand, light reflections shimmer",
+      "image": "out/pages/page-03.png",
+      "fallback": "out/placeholders/page-03.png"
+    },
+    {
+      "page": 4,
+      "caption": "對街的紅燈，把整條街染成橘色。",
+      "imagePrompt": "wet street at dusk, orange traffic light reflected on asphalt, atmospheric perspective, wide shot, blue and orange palette, no text",
+      "motion": "reflection pulses, cars pass as blurred light",
+      "image": "out/pages/page-04.png",
+      "fallback": "out/placeholders/page-04.png"
+    },
+    {
+      "page": 5,
+      "caption": "一把傘移過來，剛好停在她旁邊。",
+      "imagePrompt": "an umbrella moving into frame beside the child, warm paper texture, medium blue ink, medium shot, no text",
+      "motion": "umbrella slides in from the right, gentle camera hold",
+      "image": "out/pages/page-05.png",
+      "fallback": "out/placeholders/page-05.png"
+    },
+    {
+      "page": 6,
+      "caption": "兩個人沒有說話，只是一起往前走。",
+      "imagePrompt": "two figures walking away under one umbrella, rain reflections, detailed distant scenery, full shot, no text",
+      "motion": "slow follow shot, footsteps ripple the puddles",
+      "image": "out/pages/page-06.png",
+      "fallback": "out/placeholders/page-06.png"
+    },
+    {
+      "page": 7,
+      "caption": "雨漸漸小了，屋簷的水一滴一滴排隊。",
+      "imagePrompt": "roof edge with dripping water drops, pale sky clearing, close up, warm paper texture, no text",
+      "motion": "drops fall in sequence, sky brightens",
+      "image": "out/pages/page-07.png",
+      "fallback": "out/placeholders/page-07.png"
+    },
+    {
+      "page": 8,
+      "caption": "到家時，她回頭看了一眼那條橘色的街。",
+      "imagePrompt": "child looking back at an orange lit street, cinematic youth mood, blue sky after rain, wide shot, no text",
+      "motion": "slow pull back, lights stay warm",
+      "image": "out/pages/page-08.png",
+      "fallback": "out/placeholders/page-08.png"
+    }
+  ]
+}

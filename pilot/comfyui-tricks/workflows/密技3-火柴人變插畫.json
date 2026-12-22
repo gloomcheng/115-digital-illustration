@@ -1,0 +1,668 @@
+{
+  "id": "class-93",
+  "revision": 0,
+  "last_node_id": 93,
+  "last_link_id": 27,
+  "nodes": [
+    {
+      "id": 28,
+      "type": "UNETLoader",
+      "pos": [-1500, 960],
+      "size": [340, 90],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [1],
+          "slot_index": 0
+        }
+      ],
+      "title": "畫圖模型（不用動）",
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": ["z_image_turbo_bf16.safetensors", "default"]
+    },
+    {
+      "id": 30,
+      "type": "CLIPLoader",
+      "pos": [-1500, 1100],
+      "size": [340, 120],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [5],
+          "slot_index": 0
+        }
+      ],
+      "title": "讀懂文字的模型（不用動）",
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": ["qwen_3_4b.safetensors", "lumina2", "default"]
+    },
+    {
+      "id": 29,
+      "type": "VAELoader",
+      "pos": [-1500, 1270],
+      "size": [340, 70],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [4, 12, 19, 26],
+          "slot_index": 0
+        }
+      ],
+      "title": "把結果變成圖片（不用動）",
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": ["ae.safetensors"]
+    },
+    {
+      "id": 11,
+      "type": "ModelSamplingAuraFlow",
+      "pos": [-1500, 1390],
+      "size": [340, 70],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [7, 14, 21],
+          "slot_index": 0
+        }
+      ],
+      "title": "模型設定（不用動）",
+      "properties": {
+        "Node name for S&R": "ModelSamplingAuraFlow"
+      },
+      "widgets_values": [3, "flow"]
+    },
+    {
+      "id": 20,
+      "type": "LoadImage",
+      "pos": [-1080, 160],
+      "size": [320, 400],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [2],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "title": "起始草圖（可換成你的照片）",
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": ["class-sketch.png", "image"],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 21,
+      "type": "Painter",
+      "pos": [-720, 160],
+      "size": [460, 640],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [3],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "title": "在這裡直接用滑鼠畫",
+      "properties": {
+        "Node name for S&R": "Painter"
+      },
+      "widgets_values": ["", 768, 768, "#ffffff"],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 22,
+      "type": "VAEEncode",
+      "pos": [-720, 870],
+      "size": [220, 50],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "pixels",
+          "type": "IMAGE",
+          "link": 3
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [10, 17, 24],
+          "slot_index": 0
+        }
+      ],
+      "title": "不用動",
+      "properties": {
+        "Node name for S&R": "VAEEncode"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 40,
+      "type": "CLIPTextEncode",
+      "pos": [-1080, 620],
+      "size": [320, 240],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [6, 8, 15, 22],
+          "slot_index": 0
+        }
+      ],
+      "title": "用一句話說明你畫的是什麼",
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "小女孩小晴，七歲，圓臉，黑色齊耳短髮，鵝黃色連帽雨衣，紅色雨鞋，背著一個藍色小水壺，站在山坡上，旁邊有一棵大樹和一間小房子，天空有太陽。兒童繪本水彩插畫，暖色紙感，藍色墨線，柔和光線，完整上色。"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 41,
+      "type": "ConditioningZeroOut",
+      "pos": [-1080, 910],
+      "size": [220, 50],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 6
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [9, 16, 23],
+          "slot_index": 0
+        }
+      ],
+      "title": "不用動",
+      "properties": {
+        "Node name for S&R": "ConditioningZeroOut"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 42,
+      "type": "KSampler",
+      "pos": [-210, 160],
+      "size": [310, 250],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 7
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 8
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 9
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [11],
+          "slot_index": 0
+        }
+      ],
+      "title": "重畫幅度 0.60 很聽草圖的話",
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [77, "fixed", 8, 1, "res_multistep", "simple", 0.6],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 43,
+      "type": "VAEDecode",
+      "pos": [-210, 480],
+      "size": [200, 50],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 11
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 12
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [13],
+          "slot_index": 0
+        }
+      ],
+      "title": "變成圖片",
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 90,
+      "type": "SaveImage",
+      "pos": [150, 160],
+      "size": [400, 410],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 13
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "title": "成品 0.60 很聽草圖的話",
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": ["trick3/denoise60"],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 52,
+      "type": "KSampler",
+      "pos": [-210, 590],
+      "size": [310, 250],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 14
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 15
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 16
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 17
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [18],
+          "slot_index": 0
+        }
+      ],
+      "title": "重畫幅度 0.85 留構圖、換畫風",
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [77, "fixed", 8, 1, "res_multistep", "simple", 0.85],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 53,
+      "type": "VAEDecode",
+      "pos": [-210, 910],
+      "size": [200, 50],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 18
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 19
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [20],
+          "slot_index": 0
+        }
+      ],
+      "title": "變成圖片",
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 91,
+      "type": "SaveImage",
+      "pos": [150, 590],
+      "size": [400, 410],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 20
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "title": "成品 0.85 留構圖、換畫風",
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": ["trick3/denoise85"],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 62,
+      "type": "KSampler",
+      "pos": [-210, 1020],
+      "size": [310, 250],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 21
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 22
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 23
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 24
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [25],
+          "slot_index": 0
+        }
+      ],
+      "title": "重畫幅度 0.95 完全不看草圖",
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [77, "fixed", 8, 1, "res_multistep", "simple", 0.95],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 63,
+      "type": "VAEDecode",
+      "pos": [-210, 1340],
+      "size": [200, 50],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 25
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 26
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [27],
+          "slot_index": 0
+        }
+      ],
+      "title": "變成圖片",
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 92,
+      "type": "SaveImage",
+      "pos": [150, 1020],
+      "size": [400, 410],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 27
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "title": "成品 0.95 完全不看草圖",
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": ["trick3/denoise95"],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 93,
+      "type": "MarkdownNote",
+      "pos": [-1500, 160],
+      "size": [390, 720],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "先看這裡",
+      "properties": {},
+      "widgets_values": [
+        "## 密技 3　火柴人變插畫\n\n**你會看到什麼：** 你亂畫的東西，變成同一個構圖的完稿。\n\n1. 先按「執行」，看範例草圖變成三張圖。\n2. 在中間的畫板**直接用滑鼠加東西**，例如一隻狗。\n3. 左下的句子也要補上「一隻狗」。\n4. 再按「執行」。\n\n**重點是藍色格子的 denoise（重畫幅度）：**\n0.60 很乖但很平，0.85 留住構圖又有水彩感，0.95 完全不看草圖。\n**8 步的流程，0.89 以上都等於不看草圖。** 所以 0.88 樹在左邊，0.90 樹就跑到右邊。\n\n**為什麼：** 構圖用畫的，比用寫的快。\n「樹在左邊、房子在右邊小小的」寫半天，畫只要三秒。\n\n**常見失敗：** 只畫線條、沒塗色塊，AI 容易看不懂。用粗筆塗滿。"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    }
+  ],
+  "links": [
+    [1, 28, 0, 11, 0, "MODEL"],
+    [2, 20, 0, 21, 0, "IMAGE"],
+    [3, 21, 0, 22, 0, "IMAGE"],
+    [4, 29, 0, 22, 1, "VAE"],
+    [5, 30, 0, 40, 0, "CLIP"],
+    [6, 40, 0, 41, 0, "CONDITIONING"],
+    [7, 11, 0, 42, 0, "MODEL"],
+    [8, 40, 0, 42, 1, "CONDITIONING"],
+    [9, 41, 0, 42, 2, "CONDITIONING"],
+    [10, 22, 0, 42, 3, "LATENT"],
+    [11, 42, 0, 43, 0, "LATENT"],
+    [12, 29, 0, 43, 1, "VAE"],
+    [13, 43, 0, 90, 0, "IMAGE"],
+    [14, 11, 0, 52, 0, "MODEL"],
+    [15, 40, 0, 52, 1, "CONDITIONING"],
+    [16, 41, 0, 52, 2, "CONDITIONING"],
+    [17, 22, 0, 52, 3, "LATENT"],
+    [18, 52, 0, 53, 0, "LATENT"],
+    [19, 29, 0, 53, 1, "VAE"],
+    [20, 53, 0, 91, 0, "IMAGE"],
+    [21, 11, 0, 62, 0, "MODEL"],
+    [22, 40, 0, 62, 1, "CONDITIONING"],
+    [23, 41, 0, 62, 2, "CONDITIONING"],
+    [24, 22, 0, 62, 3, "LATENT"],
+    [25, 62, 0, 63, 0, "LATENT"],
+    [26, 29, 0, 63, 1, "VAE"],
+    [27, 63, 0, 92, 0, "IMAGE"]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "密技 3：火柴人變插畫",
+      "bounding": [-1520, 100, 2100, 1400],
+      "color": "#3f789e",
+      "font_size": 28,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.6,
+      "offset": [1640, 20]
+    }
+  },
+  "version": 0.4
+}

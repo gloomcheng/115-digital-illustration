@@ -1,0 +1,350 @@
+{
+  "id": "class-44",
+  "revision": 0,
+  "last_node_id": 44,
+  "last_link_id": 10,
+  "nodes": [
+    {
+      "id": 28,
+      "type": "UNETLoader",
+      "pos": [-1500, 960],
+      "size": [340, 90],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [1],
+          "slot_index": 0
+        }
+      ],
+      "title": "畫圖模型（不用動）",
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": ["z_image_turbo_bf16.safetensors", "default"]
+    },
+    {
+      "id": 30,
+      "type": "CLIPLoader",
+      "pos": [-1500, 1100],
+      "size": [340, 120],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [2],
+          "slot_index": 0
+        }
+      ],
+      "title": "讀懂文字的模型（不用動）",
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": ["qwen_3_4b.safetensors", "lumina2", "default"]
+    },
+    {
+      "id": 29,
+      "type": "VAELoader",
+      "pos": [-1500, 1270],
+      "size": [340, 70],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [9],
+          "slot_index": 0
+        }
+      ],
+      "title": "把結果變成圖片（不用動）",
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": ["ae.safetensors"]
+    },
+    {
+      "id": 11,
+      "type": "ModelSamplingAuraFlow",
+      "pos": [-1500, 1390],
+      "size": [340, 70],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [4],
+          "slot_index": 0
+        }
+      ],
+      "title": "模型設定（不用動）",
+      "properties": {
+        "Node name for S&R": "ModelSamplingAuraFlow"
+      },
+      "widgets_values": [3, "flow"]
+    },
+    {
+      "id": 13,
+      "type": "EmptySD3LatentImage",
+      "pos": [-1080, 900],
+      "size": [300, 130],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [7],
+          "slot_index": 0
+        }
+      ],
+      "title": "① 圖多大",
+      "properties": {
+        "Node name for S&R": "EmptySD3LatentImage"
+      },
+      "widgets_values": [1024, 1024, 1]
+    },
+    {
+      "id": 40,
+      "type": "CLIPTextEncode",
+      "pos": [-1080, 200],
+      "size": [520, 300],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [3, 5],
+          "slot_index": 0
+        }
+      ],
+      "title": "② 你要畫什麼（改這格）",
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "小女孩小晴，七歲，圓臉，黑色齊耳短髮，鵝黃色連帽雨衣，紅色雨鞋，背著一個藍色小水壺，站在雨後的夜市門口回頭看，地上有燈籠的倒影。兒童繪本水彩插畫，暖色紙感，藍色墨線，柔和光線。"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 41,
+      "type": "ConditioningZeroOut",
+      "pos": [-480, 620],
+      "size": [260, 50],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [6],
+          "slot_index": 0
+        }
+      ],
+      "title": "不用動",
+      "properties": {
+        "Node name for S&R": "ConditioningZeroOut"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 42,
+      "type": "KSampler",
+      "pos": [-480, 200],
+      "size": [320, 300],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 4
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 5
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 6
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [8],
+          "slot_index": 0
+        }
+      ],
+      "title": "③ 種子和步數",
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [20251216, "fixed", 8, 1, "res_multistep", "simple", 1.0],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 43,
+      "type": "VAEDecode",
+      "pos": [-100, 200],
+      "size": [220, 60],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 8
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 9
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [10],
+          "slot_index": 0
+        }
+      ],
+      "title": "變成圖片",
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 9,
+      "type": "SaveImage",
+      "pos": [180, 200],
+      "size": [620, 680],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "title": "④ 成品：把這張圖存下來",
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": ["trick1/recipe"],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 44,
+      "type": "MarkdownNote",
+      "pos": [-1500, 160],
+      "size": [390, 690],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "先看這裡",
+      "properties": {},
+      "widgets_values": [
+        "## 密技 1　圖片就是存檔\n\n**你會看到什麼：** 一張 PNG 圖，拖回畫布，整條流程自己長回來。\n\n1. 按右上角「執行」，等右邊出圖。\n2. 在圖上按右鍵，選「儲存圖片」。\n3. 開一個新的空白工作流程。\n4. 把剛剛存的 PNG **從資料夾拖進畫布**。\n\n提示詞、種子、尺寸、接線，全部回來了。\n\n**為什麼：** ComfyUI 把配方寫在 PNG 裡面。\n所以交作業交 PNG 原檔，老師就看得到你怎麼做的。\n\n**會失效的情況：** 截圖、轉成 JPG、用 LINE 當照片傳。配方會不見。"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    }
+  ],
+  "links": [
+    [1, 28, 0, 11, 0, "MODEL"],
+    [2, 30, 0, 40, 0, "CLIP"],
+    [3, 40, 0, 41, 0, "CONDITIONING"],
+    [4, 11, 0, 42, 0, "MODEL"],
+    [5, 40, 0, 42, 1, "CONDITIONING"],
+    [6, 41, 0, 42, 2, "CONDITIONING"],
+    [7, 13, 0, 42, 3, "LATENT"],
+    [8, 42, 0, 43, 0, "LATENT"],
+    [9, 29, 0, 43, 1, "VAE"],
+    [10, 43, 0, 9, 0, "IMAGE"]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "密技 1：圖片就是存檔",
+      "bounding": [-1520, 100, 2340, 1330],
+      "color": "#3f789e",
+      "font_size": 28,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.6,
+      "offset": [1640, 20]
+    }
+  },
+  "version": 0.4
+}

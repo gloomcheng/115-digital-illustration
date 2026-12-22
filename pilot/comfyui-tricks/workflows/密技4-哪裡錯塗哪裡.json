@@ -1,0 +1,537 @@
+{
+  "id": "class-61",
+  "revision": 0,
+  "last_node_id": 61,
+  "last_link_id": 20,
+  "nodes": [
+    {
+      "id": 28,
+      "type": "UNETLoader",
+      "pos": [-1500, 960],
+      "size": [340, 90],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [1],
+          "slot_index": 0
+        }
+      ],
+      "title": "畫圖模型（不用動）",
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": ["z_image_turbo_bf16.safetensors", "default"]
+    },
+    {
+      "id": 30,
+      "type": "CLIPLoader",
+      "pos": [-1500, 1100],
+      "size": [340, 120],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [7],
+          "slot_index": 0
+        }
+      ],
+      "title": "讀懂文字的模型（不用動）",
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": ["qwen_3_4b.safetensors", "lumina2", "default"]
+    },
+    {
+      "id": 29,
+      "type": "VAELoader",
+      "pos": [-1500, 1270],
+      "size": [340, 70],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [4, 14],
+          "slot_index": 0
+        }
+      ],
+      "title": "把結果變成圖片（不用動）",
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": ["ae.safetensors"]
+    },
+    {
+      "id": 11,
+      "type": "ModelSamplingAuraFlow",
+      "pos": [-1500, 1390],
+      "size": [340, 70],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [9],
+          "slot_index": 0
+        }
+      ],
+      "title": "模型設定（不用動）",
+      "properties": {
+        "Node name for S&R": "ModelSamplingAuraFlow"
+      },
+      "widgets_values": [3, "flow"]
+    },
+    {
+      "id": 20,
+      "type": "LoadImage",
+      "pos": [-1080, 160],
+      "size": [400, 460],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [3, 15, 19],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [2],
+          "slot_index": 1
+        }
+      ],
+      "title": "按右鍵 → 在遮罩編輯器中開啟",
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": ["class-mask.png", "image"],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 21,
+      "type": "GrowMask",
+      "pos": [-640, 160],
+      "size": [280, 90],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [6, 17],
+          "slot_index": 0
+        }
+      ],
+      "title": "塗的範圍往外多 12 格",
+      "properties": {
+        "Node name for S&R": "GrowMask"
+      },
+      "widgets_values": [12, true]
+    },
+    {
+      "id": 22,
+      "type": "VAEEncode",
+      "pos": [-640, 300],
+      "size": [280, 50],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "pixels",
+          "type": "IMAGE",
+          "link": 3
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [5],
+          "slot_index": 0
+        }
+      ],
+      "title": "不用動",
+      "properties": {
+        "Node name for S&R": "VAEEncode"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 23,
+      "type": "SetLatentNoiseMask",
+      "pos": [-640, 400],
+      "size": [280, 50],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 5
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 6
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [12],
+          "slot_index": 0
+        }
+      ],
+      "title": "只准動塗到的地方",
+      "properties": {
+        "Node name for S&R": "SetLatentNoiseMask"
+      },
+      "widgets_values": [],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 40,
+      "type": "CLIPTextEncode",
+      "pos": [-1080, 680],
+      "size": [400, 260],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [8, 10],
+          "slot_index": 0
+        }
+      ],
+      "title": "寫修好之後的整張圖",
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "小女孩小晴，七歲，圓臉，黑色齊耳短髮，鵝黃色連帽雨衣，紅色雨鞋，背著一個藍色小水壺，站在雨後的夜市門口，腳邊坐著一隻橘色小貓抬頭看著小晴。兒童繪本水彩插畫，暖色紙感，藍色墨線，柔和光線。"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 41,
+      "type": "ConditioningZeroOut",
+      "pos": [-640, 500],
+      "size": [280, 50],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 8
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [11],
+          "slot_index": 0
+        }
+      ],
+      "title": "不用動",
+      "properties": {
+        "Node name for S&R": "ConditioningZeroOut"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 42,
+      "type": "KSampler",
+      "pos": [-320, 160],
+      "size": [310, 250],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 9
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 10
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 11
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 12
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [13],
+          "slot_index": 0
+        }
+      ],
+      "title": "種子：不滿意就換",
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [77, "fixed", 8, 1, "res_multistep", "simple", 1.0],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 43,
+      "type": "VAEDecode",
+      "pos": [-320, 480],
+      "size": [200, 50],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 13
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 14
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [16],
+          "slot_index": 0
+        }
+      ],
+      "title": "變成圖片",
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 25,
+      "type": "ImageCompositeMasked",
+      "pos": [-320, 580],
+      "size": [310, 150],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "IMAGE",
+          "link": 15
+        },
+        {
+          "name": "source",
+          "type": "IMAGE",
+          "link": 16
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 17
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [18, 20],
+          "slot_index": 0
+        }
+      ],
+      "title": "沒塗到的貼回原圖",
+      "properties": {
+        "Node name for S&R": "ImageCompositeMasked"
+      },
+      "widgets_values": [0, 0, false],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 9,
+      "type": "SaveImage",
+      "pos": [40, 160],
+      "size": [420, 480],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 18
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "title": "成品",
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": ["trick4/fixed"],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 60,
+      "type": "ImageCompare",
+      "pos": [500, 160],
+      "size": [720, 780],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image_a",
+          "type": "IMAGE",
+          "link": 19
+        },
+        {
+          "name": "image_b",
+          "type": "IMAGE",
+          "link": 20
+        }
+      ],
+      "outputs": [],
+      "title": "滑鼠左右移：其他地方沒動",
+      "properties": {
+        "Node name for S&R": "ImageCompare"
+      },
+      "widgets_values": [],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 61,
+      "type": "MarkdownNote",
+      "pos": [-1500, 160],
+      "size": [390, 690],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "先看這裡",
+      "properties": {},
+      "widgets_values": [
+        "## 密技 4　哪裡錯，塗哪裡\n\n**你會看到什麼：** 只有塗到的地方重畫，其他一格都沒動。\n\n1. 先按「執行」，看範例多了一隻橘貓。\n2. 在左邊的圖上按**右鍵**，選「在遮罩編輯器中開啟」。\n3. 先按上方的「清除」，再塗住要改的地方，按「儲存」。\n4. 句子改成**修好之後的整張圖**，再按「執行」。\n\n**為什麼：** 整張重抽，原本好的地方也會一起不見。\n只塗壞掉的地方，是在修圖；整張重抽，是在抽獎。\n\n**常見失敗：** 塗太小。要加一隻貓，就要塗出整隻貓的空間。"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    }
+  ],
+  "links": [
+    [1, 28, 0, 11, 0, "MODEL"],
+    [2, 20, 1, 21, 0, "MASK"],
+    [3, 20, 0, 22, 0, "IMAGE"],
+    [4, 29, 0, 22, 1, "VAE"],
+    [5, 22, 0, 23, 0, "LATENT"],
+    [6, 21, 0, 23, 1, "MASK"],
+    [7, 30, 0, 40, 0, "CLIP"],
+    [8, 40, 0, 41, 0, "CONDITIONING"],
+    [9, 11, 0, 42, 0, "MODEL"],
+    [10, 40, 0, 42, 1, "CONDITIONING"],
+    [11, 41, 0, 42, 2, "CONDITIONING"],
+    [12, 23, 0, 42, 3, "LATENT"],
+    [13, 42, 0, 43, 0, "LATENT"],
+    [14, 29, 0, 43, 1, "VAE"],
+    [15, 20, 0, 25, 0, "IMAGE"],
+    [16, 43, 0, 25, 1, "IMAGE"],
+    [17, 21, 0, 25, 2, "MASK"],
+    [18, 25, 0, 9, 0, "IMAGE"],
+    [19, 20, 0, 60, 0, "IMAGE"],
+    [20, 25, 0, 60, 1, "IMAGE"]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "密技 4：哪裡錯，塗哪裡",
+      "bounding": [-1520, 100, 2760, 1330],
+      "color": "#3f789e",
+      "font_size": 28,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.6,
+      "offset": [1640, 20]
+    }
+  },
+  "version": 0.4
+}

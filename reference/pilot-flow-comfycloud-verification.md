@@ -2,7 +2,6 @@
 
 查核日期：2026-11-24
 查核者：AI 工具線（本機 Brave + Agent360 Browser MCP）
-來源任務檔：`pilot/freebuff-task-prompt.txt`
 
 ## 1. 實測範圍與前提
 
@@ -85,8 +84,11 @@
 - 原因 1：本 session 的 Flow 頁面未顯示點數餘額，無法確認剩餘點數是否足夠一次最短 Frames（至少 3 點，3 秒 360p）。
 - 原因 2：媒體上傳路徑卡關。透過「Add ingredients to the prompt box」→「Upload media」觸發原生檔案選擇器，已嘗試 `browser_handle_dialog` 帶檔路徑接受，但上傳後媒體庫仍顯示「No assets found.」，無法把 `raincoat-sketch.png` 送入生成流程。
 - 原因 3（本輪新增）：進入「Scenes」後把繪本圖加入參考，並輸入繁體中文動態指令。模型的設定面板點開後，只列出 `Nano Banana Pro`、`Nano Banana 2 Lite`、`Nano Banana 2.1` 三個**影像**模型。選單裡沒有 Omni 1.2 Flash 或 Veo 系列，因此無法選擇 3 秒 360p 影片設定。依「每個操作最多試 2 次」規範，第 2 次仍只看到影像模型，即停手。
-- 結論：依任務檔「若點數不足或卡關就如實記錄跳過」，本次 Frames 測試跳過，不消耗點數。截圖 `06-flow-frames-setup.png` 已存（證明卡在模型選單），`07-flow-frames-result.png` 未產生且未被任何文件引用。
-- 待老師本人複驗：登入後確認點數餘額、確認模型選單是否出現 Omni 1.2 Flash、手動上傳草圖、跑一次 3 秒 360p 最短 Frames，記錄等待秒數與扣點。
+- **更正（2026-11-24 22:30 複驗）：原因 3 是找錯位置，不是帳號沒有影片模型。** 影片模型不在輸入框的模型選單，而在右側「Agent settings」→「Video defaults」，面板顯示 `Omni 1.2 Flash`（選取中）、`Omni 1.1 Flash`、`Veo 3.1 - Lite / Fast / Quality`（後三者標示 `Leaving Dec 5`），另有 16:9 / 9:16 與 x1–x4 輸出數量。
+- 複驗結果：**Frames 動態成功。** 用 `05-flow-consistent-result.png` 那張近景圖當起始幀，繁體中文指令「雲層緩慢移動，細雨開始飄落，小學生微微抬頭，畫面保持原本水彩繪本質感。請用影片模型 Omni 1.2 Flash 生成最短 3 秒、360p、最低點數的版本。」，agent 回覆「生成 1 支 3 秒、360p 的影片」，授權卡寫明 `Would you like me to kick off this 1 video generation, costing 3 credits?`，按 Approve 後產出。
+- 實測數字：送出到出現授權詢問約 52 秒；按 Approve 後 4 分鐘內影片出現（上界，期間工具連線重啟，未能逐秒觀察）；扣 3 點；影片長度 `00:03`、標籤 `360P`、模型 `Omni 1.2 Flash`。截圖 `07-flow-frames-result.png` 已存。
+- 期間 Flow 頂端出現提示：「Flow is currently experiencing high demand, affecting video generation. Requests may need to be retried at a later time. Flow credits will be refunded for any failed requests.」失敗會退點，但不要連續重按。
+- 仍待老師本人複驗：手動上傳草圖（自動化無法不開 Finder）、以及點數餘額的完整前後對照。
 
 ### Google Flow 草圖拖曳上傳 — 失敗，改走純文字提示詞
 
@@ -113,8 +115,8 @@
 | `03-flow-zh-sketch-result.png` | 繁體中文生成結果，畫布 2 張圖 + 對話區回覆 | 已存（本輪） |
 | `04-flow-consistent-setup.png` | 一致風格延伸設定：參考縮圖 + 繁體中文提示詞 | 已存（本輪） |
 | `05-flow-consistent-result.png` | 一致風格延伸結果，近景特寫同角色 | 已存（本輪） |
-| `06-flow-frames-setup.png` | Scenes 動態設定，證明模型選單無影片模型 | 已存（本輪） |
-| `07-flow-frames-result.png` | Frames 影片結果 | 未產生（跳過，見第 6 節；本文件不引用） |
+| `06-flow-frames-setup.png` | 動態設定：參考圖 + 繁體中文動態指令（含 3 秒 / 360p / 最低點數要求） | 已存（本輪更新） |
+| `07-flow-frames-result.png` | Frames 影片結果：`360P`、`00:03`、模型 `Omni 1.2 Flash` | 已存（本輪） |
 
 前一輪 session 另存有 `public/illustrations/flow-pilot/01-flow-home.png`、`02-flow-sketch-setup.png`、`03-flow-sketch-result.png`，仍可作為補充。
 
@@ -141,7 +143,7 @@
 ## 9. 卡關處
 
 - Flow 媒體上傳在本輪仍未成功（拖曳與直接找檔案欄位各 1 次皆失敗），草圖入圖路徑未取得自動化證據；真人操作不受影響。
-- Flow 模型選單無影片模型，Frames 動態測試無法完成。
+- Flow 模型選單無影片模型的說法已更正：影片模型在「Agent settings → Video defaults」，Frames 動態已成功跑出 3 秒 360p（扣 3 點，見第 6 節）。
 - Flow 頁面未顯示點數餘額數字，僅顯示 PRO 徽章，餘額需老師登入後確認。
 - **配額更正：Comfy Cloud 的 5 次免費運行是「每人各自 5 次」，不是全班共用 5 次。** 每位學生用個人 Google 帳號免費註冊，各自擁有獨立額度，30 人就是 30 份互不影響的 5 次。真正的限制在個人：單一學生只有 5 次，而 W11–W13 的原始設計剛好用到 5 次，等於沒有重試空間，需在課程設計上保留緩衝。
 - Comfy Cloud 免費層的重置週期頁面未顯示，[待老師實測]；因此無法回答「下週上課前額度會不會回來」。

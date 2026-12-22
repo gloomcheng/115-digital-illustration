@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ComfyUI 六個一點就通的密技｜數位插畫與動態繪本創作</title>
+<style>
+:root{--paper:#fbf6ea;--ink:#1f3f75;--deep:#14294d;--sky:#dcecf7;--sun:#ffd23f;--coral:#b8402a;--line:#c9d5e3}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--deep);font:20px/1.75 "PingFang TC","Noto Sans TC",sans-serif}
+main,header,nav{max-width:1180px;margin:auto;padding:0 28px}
+header{padding-top:56px}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.2;color:var(--ink);margin:8px 0 16px;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,42px);line-height:1.3;color:var(--ink);margin:0 0 8px}
+h3{font-size:23px;color:var(--ink);margin:30px 0 6px}
+p{max-width:40em;margin:8px 0 14px}
+nav{position:sticky;top:0;background:var(--paper);border-bottom:2px solid var(--ink);display:flex;flex-wrap:wrap;gap:4px 18px;padding-block:10px;z-index:2;font-size:17px}
+a{color:var(--ink)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+section{padding:64px 0 40px;border-bottom:1px solid var(--line);scroll-margin-top:60px}
+.line{font-size:26px;font-weight:700;background:linear-gradient(transparent 62%,var(--sun) 62%);display:inline;line-height:1.7}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin:22px 0}
+.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+figure{margin:0}
+img{width:100%;height:auto;display:block}
+figcaption{font-size:17px;line-height:1.5;padding-top:6px}
+ol{padding-left:1.4em;max-width:40em}
+li{margin:4px 0}
+.ask{background:var(--sky);padding:16px 22px;margin:20px 0;max-width:46em}
+.fail b{color:var(--coral)}
+pre{background:#fff;border:1px solid var(--line);padding:16px 20px;white-space:pre-wrap;font:18px/1.7 "PingFang TC","Noto Sans TC",sans-serif;max-width:46em}
+table{border-collapse:collapse;width:100%;font-size:18px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.wrap{overflow-x:auto}
+@media print{nav{position:static}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+<p>115 學年度　數位插畫與動態繪本創作　AI 工具線</p>
+<h1>一個角色，四頁繪本，十八秒</h1>
+<p>今天不背節點。你會帶走六個動作，每個動作都先看到結果，再回頭講為什麼。</p>
+</header>
+<nav aria-label="密技目錄"><a href="#start">登入</a><a href="#t1">1 圖片就是存檔</a><a href="#t2">2 鎖種子</a><a href="#t3">3 火柴人</a><a href="#t4">4 塗哪裡</a><a href="#t5">5 四頁一起換</a><a href="#t6">6 海選</a><a href="#claude">請 Claude 幫忙</a><a href="#rights">能不能拿去賣</a><a href="#teacher">老師備忘</a></nav>
+<main>
+
+<section id="start">
+<h2>先進教室</h2>
+<ol><li>用筆電的 Chrome 打開老師給的連結。</li><li>左邊點「工作流程」。</li><li>選「密技 1」。</li><li>按右上角藍色的「執行」。</li></ol>
+<figure><img src="img/ui-sidebar.webp" alt="ComfyUI 左側工作流程清單，列出密技 1 到密技 6，右上角是藍色執行按鈕"><figcaption>顏色有意思：黃色給你改，藍色是種子和強度，綠色是成品，灰色先不要動。</figcaption></figure>
+<div class="ask">全班共用一張顯示卡，一次只畫一張。按一次「執行」就好，連按會排更久。</div>
+</section>
+
+<section id="t1">
+<h2>密技 1　圖片就是存檔</h2>
+<p><span class="line">一張 PNG 拖回畫布，整條流程自己長回來。</span></p>
+<div class="row two"><figure><img src="img/t1.webp" alt="黃雨衣小女孩站在雨後夜市門口的水彩插畫"><figcaption>看起來是一張圖，裡面還藏著提示詞、種子和接線。</figcaption></figure>
+<div><h3>做一次</h3><ol><li>按「執行」，等圖出來。</li><li>在圖上按右鍵，選「儲存圖片」。</li><li>按上方的「＋」，開一個空白工作流程。</li><li>把 PNG 從資料夾拖進畫布。</li></ol>
+<h3>為什麼</h3><p>ComfyUI 把配方寫進 PNG。所以交作業交 PNG 原檔，別人就能接著做。</p></div></div>
+<p class="fail"><b>會失效：</b>截圖、轉 JPG、用通訊軟體當照片傳。圖還在，配方沒了。</p>
+<p><a href="https://gloomcheng.github.io/115-digital-illustration/tool-lab/see-inside/">打開「圖片裡藏了什麼」，親眼看配方和浮水印</a></p>
+<div class="ask"><b>想一想：</b>你把 PNG 原檔寄給客戶，等於把做法也一起寄出去。哪些時候該給，哪些時候只給 JPG？</div>
+</section>
+
+<section id="t2">
+<h2>密技 2　鎖住種子，只改一個詞</h2>
+<p><span class="line">想知道哪個詞有用，就不要一次改兩個地方。</span></p>
+<div class="row"><figure><img src="img/t2a.webp" alt="晴天的巷口，小女孩穿黃雨衣"><figcaption>種子 77，晴天</figcaption></figure><figure><img src="img/t2b.webp" alt="下大雪的巷口，同樣的小女孩與藍色門"><figcaption>種子 77，下大雪</figcaption></figure><figure><img src="img/t2seed.webp" alt="晴天的巷口，但門、牆和水壺位置都不同"><figcaption>種子 78，句子和第一張一模一樣</figcaption></figure></div>
+<h3>做一次</h3><ol><li>按「執行」。</li><li>滑鼠在右邊的大圖上左右移，看前後差別。</li><li>只改 B 句子的一個詞，再按一次。</li></ol>
+<h3>為什麼</h3><p>種子是起跑點。第三張一個字都沒改，門和牆還是換了。所以沒鎖種子就說「我的提示詞變好了」，那可能只是運氣。</p>
+<div class="ask"><b>想一想：</b>客戶說「天氣換成下雪，其他不要動」。你交出第二張，他會抓到哪幾個地方其實動了？</div>
+</section>
+
+<section id="t3">
+<h2>密技 3　火柴人變插畫</h2>
+<p><span class="line">構圖用畫的，比用寫的快。</span></p>
+<div class="row"><figure><img src="img/t3s.webp" alt="色塊草圖：左邊大樹，中間火柴人，右邊小房子"><figcaption>你畫的草圖</figcaption></figure><figure><img src="img/t3-60.webp" alt="構圖相同但很平面的插畫"><figcaption>denoise 0.60：很聽話，也很平</figcaption></figure><figure><img src="img/t3-85.webp" alt="構圖相同並帶有水彩質感的插畫"><figcaption>denoise 0.85：留住構圖，換了畫風</figcaption></figure></div>
+<h3>做一次</h3><ol><li>在中間的畫板上，直接用滑鼠加一隻狗。</li><li>左邊的句子也補上「一隻狗」。</li><li>按「執行」，比較三個成品。</li></ol>
+<figure><img src="img/ui-paint.webp" alt="密技 3 的畫面，中間畫板上有一筆白色筆跡，下方有畫筆、橡皮擦、粗細與顏色"><figcaption>畫板下面可以換筆、換顏色。用粗筆塗滿色塊，細線條 AI 常常看不懂。</figcaption></figure>
+<h3>內行人才知道：0.89 是懸崖</h3>
+<div class="row two"><figure><img src="img/t3-88.webp" alt="denoise 0.88，樹在左邊、房子在右邊"><figcaption>0.88：樹還在左邊</figcaption></figure><figure><img src="img/t3-90.webp" alt="denoise 0.90，樹跑到右邊、房子跑到左邊"><figcaption>0.90：樹跑到右邊，草圖等於沒畫</figcaption></figure></div>
+<p>滑桿看起來很平順，其實是一格一格的。這個流程跑 8 步，0.89 以上全部算成「從頭重畫」。我們比對過 0.90、0.92、0.95，三張圖完全相同。</p><p>想留住草圖，就停在 0.88 以下。步數改了，懸崖的位置也會跟著改。</p>
+<div class="ask"><b>想一想：</b>0.60 和 0.85，哪一張適合拿去跟作者確認分鏡？哪一張適合給讀者看？</div>
+</section>
+
+<section id="t4">
+<h2>密技 4　哪裡錯，塗哪裡</h2>
+<p><span class="line">整張重抽是抽獎，只塗壞掉的地方才是修圖。</span></p>
+<div class="row two"><figure><img src="img/t4a.webp" alt="夜市插畫，左下角有一個藍色圓形遮罩"><figcaption>藍色圓形是塗掉的地方</figcaption></figure><figure><img src="img/t4b.webp" alt="同一張夜市插畫，左下角多了一隻橘貓"><figcaption>貓進來了，其他地方沒有動</figcaption></figure></div>
+<h3>做一次</h3><ol><li>在左邊的圖上按右鍵，選「在遮罩編輯器中開啟」。</li><li>先按上方的「清除」，把範例的舊遮罩擦掉。</li><li>塗住要改的地方，按「儲存」。</li><li>把句子改成修好之後的整張圖。</li><li>按「執行」。不滿意就換種子。</li></ol>
+<p>我們拿前後兩張逐格比對過：塗抹範圍往外 12 格以內有變，再外面完全相同。</p>
+<p class="fail"><b>常見失敗：</b>塗太小。要加一隻貓，就要塗出整隻貓的空間。</p>
+<div class="ask"><b>想一想：</b>改稿時你能保證「其他地方沒動」，對方要重看的東西就少了。這對報價和工時有什麼影響？</div>
+</section>
+
+<section id="t5">
+<h2>密技 5　角色寫一次，四頁一起換</h2>
+<p><span class="line">改一個地方，四頁跟著改。</span></p>
+<div class="row two"><figure><img src="img/t5a.webp" alt="四頁繪本，小女孩穿黃色雨衣"><figcaption>角色卡寫「鵝黃色連帽雨衣」</figcaption></figure><figure><img src="img/t5b.webp" alt="四頁繪本，小女孩全部換成綠色雨衣"><figcaption>只把角色卡改成「綠色」，按一次，17.7 秒</figcaption></figure></div>
+<h3>做一次</h3><ol><li>按「執行」，等四頁拼好。</li><li>到「角色卡」換雨衣顏色，再按一次。</li><li>改回來，這次只改第 3 頁的句子。</li></ol>
+<div class="row two"><figure><img src="img/t5c.webp" alt="四頁繪本，第三頁改成用水壺倒水給小貓"><figcaption>只改第 3 頁，就只重畫第 3 頁，5.4 秒</figcaption></figure>
+<div><h3>為什麼</h3><p>角色卡只有一張，用線接到四頁。一張一張聊天生圖時，同一段話要貼四次，漏一次就變臉。</p>
+<h3>現在當校對</h3><p>AI 不保證四頁一致。拿角色卡一項一項對：頭髮、雨衣、雨鞋、水壺。</p><p>仔細看第 4 頁：墨線變粗變黑了，和前三頁不像同一本書。你還找得到別的嗎？</p></div></div>
+<p>書上的字先留白，回排版軟體再放。我們試過內建的文字節點，中文會變成方框。</p>
+<div class="ask"><b>想一想：</b>出版社說「主角換一件衣服」。兩種做法各要重做幾張？這個差別你會寫進報價單嗎？</div>
+</section>
+
+<section id="t6">
+<h2>密技 6　小圖海選，大圖精修</h2>
+<p><span class="line">先決定方向，再花時間做細節。</span></p>
+<div class="row"><figure><img src="img/t6a.webp" alt="四張圖書館看書的小圖草稿"><figcaption>四張 512 草稿</figcaption></figure><figure><img src="img/t6b.webp" alt="第一張草稿放大精修成 1024"><figcaption>填 0：精修第一張</figcaption></figure><figure><img src="img/t6c.webp" alt="第三張草稿放大精修成 1024"><figcaption>填 2：改選第三張，只多花 6.3 秒</figcaption></figure></div>
+<h3>做一次</h3><ol><li>按「執行」，看四張草稿。</li><li>在「挑第幾張」填號碼，從 0 開始數。</li><li>再按一次，只有大圖重做。</li></ol>
+<p class="fail"><b>要留意：</b>放大時會重畫細節。看大圖書架上的字，像中文，其實不是字。交出去前要處理掉。</p>
+<div class="ask"><b>想一想：</b>你為什麼選那一張？寫一句理由。說不出理由，客戶就會叫你四張都做完。</div>
+</section>
+
+<section id="claude">
+<h2>卡住時，請 Claude 當助教</h2>
+<p>ComfyUI 負責畫，Claude 負責陪你想清楚和挑錯。下面三張卡用免費帳號就能試，不必先付錢。免費版有用量上限，每五小時重新計算，課堂上省著問。</p>
+<p>帳號需滿 18 歲。未滿的同學跟同組一起看。不要貼個資，也不要上傳別人的作品。</p>
+<h3>卡片 A：把腦中的角色變成角色卡</h3>
+<pre>我要做四頁繪本，主角是：＿＿＿＿。
+請先問我三個問題，一次問一個。
+問完後，把角色寫成 60 字以內的一段話。
+只寫看得見的東西：年紀、髮型、衣服顏色、鞋子、隨身物。
+不要寫個性，也不要寫任何畫家的名字。</pre>
+<p>把結果貼進密技 5 的「角色卡」。</p>
+<h3>卡片 B：請它當校對</h3>
+<pre>附圖是我的四頁繪本。角色卡是：＿＿＿＿。
+請逐頁核對頭髮、衣服、鞋子、隨身物和線條粗細。
+用表格列出哪一頁、哪裡不一樣、你有多確定。
+看不清楚就說看不清楚，不要猜。</pre>
+<p>先自己找一遍再貼。它漏掉的，或是說錯的，圈起來一起交。</p>
+<h3>卡片 C：看懂紅框</h3>
+<pre>我是 ComfyUI 初學者，用的是 Z-Image Turbo。
+附圖是出錯的畫面，錯誤文字是：＿＿＿＿。
+請用一句話說發生什麼事，再給我一個最先該試的動作。</pre>
+<div class="ask"><b>想一想：</b>它給的角色卡，哪一句你不同意？改掉那一句，那就是你的決定。</div>
+</section>
+
+<section id="rights">
+<h2>畫好了，能不能拿去賣？</h2>
+<p>今天用的模型 Z-Image-Turbo，官方頁面標示授權是 Apache 2.0，這種授權允許商用。但這只回答了「模型能不能用」。</p>
+<p>作品本身還要自己查：有沒有撞到別人的角色，上傳的草圖是不是你的，以及你留下了哪些修改紀錄。</p>
+<p>所以每次交件留三樣東西：PNG 原檔、角色卡、一句選圖理由。</p>
+<p>來源，查核日 2026-12-16：<a href="https://huggingface.co/Tongyi-MAI/Z-Image-Turbo">Z-Image-Turbo 模型頁</a>、<a href="https://support.claude.com/en/articles/8602283-about-free-claude-usage">Claude 免費用量說明</a>、<a href="https://support.anthropic.com/en/articles/8129614-is-there-an-age-requirement-to-use-claude">Claude 年齡規定</a>。</p>
+</section>
+
+<section id="teacher">
+<h2>老師備忘</h2>
+<h3>建議順序</h3>
+<div class="wrap"><table><thead><tr><th>段落</th><th>做什麼</th><th>時間</th></tr></thead><tbody>
+<tr><td>開場</td><td>投影密技 5，現場把黃雨衣改成綠色，按一次</td><td>5 分鐘</td></tr>
+<tr><td>登入</td><td>投影登入卡，全班跑密技 1，再拖 PNG 回畫布</td><td>15 分鐘</td></tr>
+<tr><td>控制</td><td>密技 2 老師示範，密技 3 全班動手畫</td><td>25 分鐘</td></tr>
+<tr><td colspan="3">可以在這裡下課</td></tr>
+<tr><td>修圖</td><td>密技 4，每人修一個地方</td><td>15 分鐘</td></tr>
+<tr><td>做書</td><td>兩三人一組跑密技 5，用卡片 A 寫角色卡</td><td>25 分鐘</td></tr>
+<tr><td>收尾</td><td>密技 6 示範，每組說一句選圖理由</td><td>10 分鐘</td></tr>
+</tbody></table></div>
+<h3>排隊要多久</h3>
+<p>今天清晨模擬 30 人同時按密技 1：30 張全部成功，172 秒跑完，最後一個人約等 3 分鐘。密技 5 一次是四張，約 18 秒；30 人各跑一次約 9 分鐘，所以請分組。</p><p>30 人同時打開網頁時，載入節點清單等了 20 秒左右。請先讓大家開好網頁，再開始講。</p>
+<h3>出狀況時</h3>
+<div class="wrap"><table><thead><tr><th>看到什麼</th><th>怎麼做</th></tr></thead><tbody>
+<tr><td>跳出帳號密碼視窗</td><td>連結沒貼完整，重掃登入卡</td></tr>
+<tr><td>學生把密技檔改壞了</td><td>請 Claude Code 執行課堂主機的 <code>scripts/restore-tricks.sh</code>，或把 <code>workflows</code> 資料夾的 JSON 拖進畫布</td></tr>
+<tr><td>一直不動</td><td>看右上角「進行中」的數字。大家在排隊，先不要重按</td></tr>
+<tr><td>有人按到取消</td><td>全班共用佇列，可能取消到別人的。重按一次「執行」</td></tr>
+<tr><td>主機連不上</td><td>改用 Comfy Cloud，每人 5 次免費運行（2026-11-24 查核）。老師照這一頁的圖講，也能上完</td></tr>
+</tbody></table></div>
+<p>這是共用環境：每個人看得到彼此的圖，也能改到同一份檔案。請學生先用「另存」換成自己的名字，不要上傳有臉的照片。</p>
+</section>
+</main>
+</body>
+</html>

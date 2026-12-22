@@ -54,7 +54,7 @@ W05–W10 的破冰全部靠 Flow 生圖，所以這一節的數字直接決定�
 - 等待時間：送出後 159 秒仍在生成，4 分鐘內完成。**破冰不能只留 1 分鐘。**
 - 一致風格延伸可運作：把生好的圖用「＋ → Add to prompt」加入參考，再用繁體中文寫「延續同一位……相同水彩墨線畫風，改成近景特寫……」。模型回覆會明確說明「使用上一張圖片作為角色與風格參考（:reference）」。角色與畫風成功延續。
 - 草圖拖曳上傳在本輪仍未成功：拖曳到頁面回報 `no-file-input-found`，直接找檔案欄位回報 `File input not found`（Flow 的檔案欄位要按「新增素材 → 上傳媒體」才動態產生）。真人操作不受影響，但課堂需預留「上傳失敗就改用純文字提示詞」的備案。
-- Frames 動態仍受阻：模型選單只列 Nano Banana Pro / 2 Lite / 2.1 三個影像模型，沒有 Omni 1.2 Flash 或 Veo，無法選 3 秒 360p。
+- Frames 動態已成功（2026-11-24 複驗）：影片模型不在輸入框的模型選單，而在「Agent settings → Video defaults」（Omni 1.2 Flash 預設，16:9、x1；另有 Omni 1.1 Flash 與 Veo 3.1 Lite/Fast/Quality）。用 3 秒 360p 生成 1 支，授權卡寫明「costing 3 credits」，送出到授權詢問約 52 秒，Approve 後 4 分鐘內完成。影片長度 `00:03`、標籤 `360P`。截圖 `07-flow-frames-result.png`。
 
 ## 3. 兩支 Comfy Cloud 教學模板的最小節點設計
 
@@ -104,7 +104,7 @@ W05–W10 的破冰全部靠 Flow 生圖，所以這一節的數字直接決定�
 1. 試色打光：用 Flow 生成 3–5 張不同配色與光影的版本，手繪時只借色票與光影位置，線條與構圖自己畫。
 2. 透視參考：用 Flow 生成場景透視參考圖，手繪時照消失點與前中後景關係，角色與物件自己畫。
 3. 用 Frames 首尾補間做動態繪本：手繪首張與尾張，用 Flow Frames（最低 3 秒 360p = 3 點）生成中間過渡幀，最後手動修掉 AI 補錯的地方。
-   - 開課前檢查：2026-11-24 實測時，Flow 模型選單只有 Nano Banana 系列（影像），沒有 Omni 1.2 Flash，因此 Frames 無法設定。若開課當天模型選單仍未出現影片模型，這條接法改用「兩張靜態圖 + 口白」替代。
+   - 開課前檢查：2026-11-24 實測可用。Frames 影片模型要從「Agent settings → Video defaults」選（Omni 1.2 Flash），最低組合 3 秒 360p = 3 點。若某個學生帳號的 Video defaults 沒有 Omni 1.2 Flash，這條接法改用「兩張靜態圖 + 口白」替代。
 
 > 每次借力都要在紀錄上寫一行：借了什麼、沒借什麼、為什麼。
 
@@ -138,7 +138,7 @@ W05–W10 的破冰全部靠 Flow 生圖，所以這一節的數字直接決定�
 只留需要老師本人判斷的項目：
 
 1. [ ] 確認 Flow 帳號點數餘額與每月重置日（頁面未顯示，需登入查看）。
-2. [ ] 手動上傳 `raincoat-sketch.png` 到 Flow 媒體庫，跑一次 3 秒 360p Frames，記錄等待秒數與扣點。本輪模型選單只出現 Nano Banana 系列（影像），需確認老師帳號是否也看不到 Omni 1.2 Flash。
+2. [ ] 手動上傳 `raincoat-sketch.png` 到 Flow 媒體庫（自動化無法不開 Finder，這一步只能真人做），確認上傳後的參考縮圖與純文字提示詞的差異。3 秒 360p Frames 已於 2026-11-24 實測成功（扣 3 點、`07-flow-frames-result.png`），影片模型位置在「Agent settings → Video defaults」。
 3. [ ] 確認 Comfy Cloud 分享連結 `https://cloud.comfy.org/?share=2999a427439a` 在無登入狀態下可開啟。
 4. [ ] 確認每位學生 4 次的設計（W11 1 + W12 1 + W13 2）是否足夠，並查清免費層重置週期。**不是「全班 5 次夠不夠」的問題**：每人各自註冊、各自獨立額度，班級人數不影響任何一位學生的額度。
 5. [ ] 確認每週破冰 15 分鐘是否超時（需實測）。Flow 繁體中文生圖一次要等 2–4 分鐘，破冰若含生圖需重新配時。
@@ -153,7 +153,8 @@ Flow（本輪 `public/illustrations/tutorial-flow/`）：
 - `03-flow-zh-sketch-result.png` — 繁體中文生成結果
 - `04-flow-consistent-setup.png` — 一致風格延伸設定
 - `05-flow-consistent-result.png` — 一致風格延伸結果
-- `06-flow-frames-setup.png` — Scenes 動態設定，證明模型選單無影片模型
+- `06-flow-frames-setup.png` — 動態設定：參考圖 + 繁體中文動態指令
+- `07-flow-frames-result.png` — 3 秒 360p 影片結果（`00:03`、`360P`、Omni 1.2 Flash）
 
 Comfy Cloud（本輪 `public/illustrations/tutorial-comfycloud/`）：
 
