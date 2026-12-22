@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一頁只動一件事｜數位插畫與動態繪本創作</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<p>115 學年度　數位插畫與動態繪本創作　AI 工具線</p>
+<h1>一頁只動一件事</h1>
+<p>今天你會讓同一張插畫動兩次：一次不用 AI，一次用 AI。最後選一版留下，並說得出為什麼。</p>
+</header>
+<nav aria-label="本課目錄"><a href="#look">1 找碴</a><a href="#decide">2 決定動什麼</a><a href="#camera">3 鏡頭機</a><a href="#flow">4 Flow</a><a href="#blind">5 盲選</a><a href="#kling">6 Kling 之爭</a><a href="#submit">7 交作業</a><a href="finder.html">ComfyUI 反查表</a><a href="#sources">來源</a></nav>
+<main>
+
+<section id="look">
+<h2>1　AI 說它下雨了</h2>
+<p><span class="line">指令是「雨打在水溝蓋上，漣漪散開，反光閃動」。你看到雨了嗎？</span></p>
+<figure><img src="img/fail-grate.webp" width="1224" height="228" alt="水溝蓋影片的三個畫格：第 0 秒是靜止的水溝蓋，第 1 秒掉下一根發亮的藍色光柱，第 2 秒水溝蓋的線條變成水波"><figcaption>第 0、1、2 秒。課堂用 Wan2.2 實際跑出來的失敗片段。</figcaption></figure>
+<figure><img src="img/fail-gate.webp" width="1224" height="228" alt="校門影片的三個畫格，第 0 秒到第 2 秒幾乎一模一樣"><figcaption>指令是「慢慢推近校門，開始下雨」。兩秒過去，幾乎什麼都沒發生。</figcaption></figure>
+<div class="ask"><b>和旁邊的人討論一分鐘：</b>這兩段都「成功生成」了。哪一段比較難救？如果客戶明天要，你會怎麼辦？</div>
+</section>
+
+<section id="decide">
+<h2>2　先決定動什麼，再開工具</h2>
+<p><span class="line">這一頁的故事，靠哪一個動作才說得清楚？</span></p>
+<div class="wrap"><table>
+<thead><tr><th>可以動的東西</th><th>觀眾會感覺到</th><th>先試哪個工具</th><th>最常壞在哪裡</th></tr></thead>
+<tbody>
+<tr><td><b>鏡頭</b>：推近、拉遠、橫移</td><td>「看這裡」或「原來她在這麼大的地方」</td><td>鏡頭機，不用 AI</td><td>推太快，像廣告</td></tr>
+<tr><td><b>自然</b>：雲、雨、光、頭髮</td><td>時間在走，天氣有心情</td><td>Flow</td><td>多出奇怪的東西</td></tr>
+<tr><td><b>角色</b>：抬頭、伸手、眨眼</td><td>她想到了什麼</td><td>Flow，動作越小越好</td><td>臉變了、手指變了</td></tr>
+<tr><td><b>都不動</b></td><td>停下來想一下</td><td>不用工具</td><td>放太久會無聊</td></tr>
+</tbody></table></div>
+<p>起始圖還沒好，或想改圖？不知道 ComfyUI 要用哪一個，就查<a href="finder.html">「我想做到……要用什麼？」</a></p>
+<h3>寫下這三句，再往下做</h3>
+<ol><li>這一頁的旁白是：＿＿＿＿</li><li>只動一件事，那就是：＿＿＿＿</li><li>絕對不能變的是：＿＿＿＿（臉、衣服、線條、構圖，選兩個）</li></ol>
+<div class="ask"><b>為什麼要配合旁白？</b>一份整理 43 項研究、2,147 名兒童的分析發現：動畫、音樂和音效有助於理解故事，但互動小遊戲反而會干擾。<a href="#sources">[1]</a></div>
+</section>
+
+<section id="camera">
+<h2>3　第一版：鏡頭機，不用 AI</h2>
+<p><span class="line">畫一筆都不會變，因為動的是鏡頭。</span></p>
+<p>圖片只留在你的電腦裡，不會上傳。沒帶圖的人，先用範例。</p>
+<div class="tool">
+<div><canvas id="cv" width="1280" height="720" role="img" aria-label="鏡頭機預覽畫面"></canvas>
+<p id="cam-status" role="status"></p></div>
+<form id="cam" onsubmit="return false">
+<label>範例圖<select id="sample"></select></label>
+<label>換成我的圖<input type="file" id="bg" accept="image/*"></label>
+<label>鏡頭怎麼動<select id="move"><option value="in">推近</option><option value="out">拉遠</option><option value="left">往左移</option><option value="right">往右移</option><option value="none">不動</option></select></label>
+<label>動多少　<output id="amount-out">10%</output><input type="range" id="amount" min="2" max="30" value="10"></label>
+<label>看向哪裡（左右）<input type="range" id="fx" min="0" max="100" value="50"></label>
+<label>看向哪裡（上下）<input type="range" id="fy" min="0" max="100" value="50"></label>
+<label>幾秒<select id="secs"><option>3</option><option selected>5</option><option>8</option></select></label>
+<label class="check"><input type="checkbox" id="rain"> 加一層雨</label>
+<label class="check"><input type="checkbox" id="nocap"> 盲選版：不要字幕、3 秒</label>
+<label>旁白字幕<input type="text" id="cap" maxlength="40" placeholder="這一頁的一句話"></label>
+<details><summary>進階：把角色拆成另一層</summary>
+<p>角色和背景用不同速度移動，畫面就有深度。角色圖請用白底或透明背景。鏡頭請選「往左移」或「往右移」。</p>
+<label>角色圖<input type="file" id="layer" accept="image/*"></label>
+<label>角色左右位置<input type="range" id="lx" min="0" max="100" value="30"></label>
+<label>角色上下位置<input type="range" id="ly" min="0" max="100" value="100"></label>
+<label>角色大小<input type="range" id="ls" min="20" max="120" value="75"></label>
+<button type="button" id="drop-layer">拿掉角色層</button></details>
+<div class="btns"><button type="button" id="play">重播</button><button type="button" id="save" class="main">存成影片</button></div>
+</form></div>
+<h3>做一次</h3>
+<ol><li>放進你的圖，選一種鏡頭。</li><li>打上旁白，把旁白唸出來，看秒數夠不夠。</li><li>把「動多少」拉到 30%，再拉回 5%，選你覺得最舒服的。</li><li>按「存成影片」。這一支有旁白，用來交作業。</li><li>勾「盲選版」，再存一支。這一支留到第 5 段用。</li></ol>
+<div class="ask"><b>想一想：</b>推近和拉遠，哪一個更像「她覺得孤單」？兩個都試，再決定。</div>
+</section>
+
+<section id="flow">
+<h2>4　第二版：用 Flow 讓畫面裡的東西動</h2>
+<p><span class="line">同一張圖、同一句旁白，這次讓 AI 動。</span></p>
+<ol><li>打開 <a href="https://flow.google.com/" target="_blank" rel="noreferrer">flow.google.com</a>，用自己的 Google 帳號登入，新增專案。</li><li>按輸入框的「＋」，上傳<b>和第一版相同的那張圖</b>。看到縮圖才算成功。</li><li>按下面的「組出我的指令」，複製，貼進 Flow。</li><li>送出。它會先問你要花幾點，<b>看清楚再按 Approve</b>。</li><li>等的時候不要重按。去寫第 7 段的作業卡。</li></ol>
+<div class="builder">
+<label>只有什麼在動？<input id="w1" value="雲慢慢往右飄"></label>
+<label>什麼不能變？<input id="w2" value="小女孩的臉、黃色雨衣、藍色墨線"></label>
+<button type="button" id="make">組出我的指令</button>
+<pre id="prompt"></pre>
+<button type="button" id="copy">複製</button> <span id="copied" role="status"></span></div>
+<figure><img src="img/flow-setup.webp" width="700" height="481" alt="Flow 輸入框，左上角有一張黃雨衣小學生的縮圖，下面是中文動態指令"><figcaption>送出前檢查：有縮圖，也寫了秒數和 360p。這句舊指令讓雲、雨、頭三樣一起動，出錯時就很難知道該改哪個。今天只寫一樣。</figcaption></figure>
+<div class="wrap"><table><tbody>
+<tr><th>花多少</th><td>老師實測 3 秒 360p 是 3 點（2026-11-24，付費帳號）。你的點數以畫面顯示為準。</td></tr>
+<tr><th>等多久</th><td>約 1 分鐘後問你要不要花點數，按下之後最多等了 4 分鐘。</td></tr>
+<tr><th>卡住了</th><td>看到「high demand」就是太多人在用。失敗會退點。先和旁邊的人共用一段。</td></tr>
+<tr><th>不能登入</th><td>和同學一組，一起判斷同一段影片。作業一樣算你的。</td></tr>
+</tbody></table></div>
+<p class="fail"><b>不要上傳：</b>同學或自己的照片、別人的作品、網路抓來的角色。</p>
+</section>
+
+<section id="blind">
+<h2>5　盲選：先投票，再揭曉</h2>
+<p><span class="line">不知道哪個是 AI 的時候，你選哪一個？</span></p>
+<p>放進兩段影片，畫面會隨機左右對調。請旁邊的人選，不要先告訴對方答案。</p>
+<p>鏡頭機請放「盲選版」。有字幕、秒數不同，對方一看就知道。AI 版比較模糊也會洩底，所以投票只看動作。</p>
+<div class="btns"><label class="file">鏡頭機版<input type="file" id="v1" accept="video/*"></label><label class="file">AI 版<input type="file" id="v2" accept="video/*"></label></div>
+<div class="row two"><figure><video id="va" muted loop playsinline aria-label="影片 A"></video><figcaption id="ca">A</figcaption></figure><figure><video id="vb" muted loop playsinline aria-label="影片 B"></video><figcaption id="cb">B</figcaption></figure></div>
+<div class="btns"><button type="button" id="both" class="main">一起播放</button><button type="button" id="reveal">揭曉</button></div>
+<h3>評審看四件事</h3>
+<div class="wrap"><table><thead><tr><th>問題</th><th>怎麼檢查</th></tr></thead><tbody>
+<tr><td>角色還是同一個人嗎？</td><td>停在第一格和最後一格，比臉、衣服和手。</td></tr>
+<tr><td>線條有沒有融化？</td><td>看輪廓線和格子、欄杆這類直線。</td></tr>
+<tr><td>動作有沒有幫到旁白？</td><td>先不唸旁白，問對方這一頁在說什麼。</td></tr>
+<tr><td>值得這個價錢嗎？</td><td>算點數、等的時間、重做的次數。</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="kling">
+<h2>6　Kling 4.5：大家在吵什麼</h2>
+<p><span class="line">同一個工具，有人說神，有人說那不叫動畫。</span></p>
+<p>Kling 4.5 Preview 在 2026 年 12 月 14 日推出，一次最長 45 秒，可以先出便宜的 480p 草稿。<a href="#sources">[2]</a></p>
+<div class="row two">
+<div class="side"><h3>說好的</h3><p>創作者 Dan Kieft 的介紹頁，標題就寫它做 AI 動漫「Insane」。<a href="#sources">[3]</a></p><p>日本創作者 Yasue 親自跑兩次，45 秒裡的 15 個鏡頭都照著做出來。<a href="#sources">[4]</a></p></div>
+<div class="side"><h3>說不好的</h3><p>YohiraKun 說它沒有解決動畫，只是生成了 45 秒「融化的線條」。<a href="#sources">[5]</a></p><p>Yasue 也發現，人物的大小在鏡頭之間會跑掉。<a href="#sources">[4]</a></p></div>
+</div>
+<h3>老師示範</h3>
+<ol><li>用同一張圖、同一句指令，在 Kling 跑一段。</li><li>回到第 5 段，和 Flow 版一起盲選。</li><li>全班舉手，再揭曉。</li></ol>
+<div class="ask"><b>接案前先看條款：</b>Kling 的服務條款寫著，沒有書面許可，不能把生成結果用在商業用途，也寫明會用你的輸入和輸出改進模型。<a href="#sources">[6]</a> 付費方案能不能商用，要另外看方案頁。 如果這是客戶的角色，你會上傳嗎？</div>
+<h3>你站哪一邊？</h3>
+<p>用今天自己的結果回答，不要用別人的影片回答。工具會換，Sora 今年就收掉了。<a href="#sources">[7]</a> 你怎麼選，才是帶得走的。</p>
+</section>
+
+<section id="submit">
+<h2>7　交作業</h2>
+<ol><li>你留下的那一版影片。</li><li>你淘汰的那一版影片。失敗的也要交。</li><li>作業卡一張：<a href="worksheet.html">打開作業卡</a>，可以打字或列印。</li></ol>
+<p>檔名：<code>學號_頁碼_留.mp4</code>、<code>學號_頁碼_汰.mp4</code></p>
+<div class="ask"><b>下一次：</b>小組把每個人留下的那一頁接起來，加上旁白，變成一本 30 到 60 秒的動態繪本。</div>
+</section>
+
+<section id="sources">
+<h2>來源</h2>
+<p>查核日 2026-12-22。工具的價格、點數和條款會變，用之前再看一次。</p>
+<ol class="src">
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4647204">Takacs、Swart、Bus（2015），兒童數位故事書的統合分析</a>（依摘要）</li>
+<li><a href="https://finance.yahoo.com/technology/ai/articles/kling-ai-launches-kling-4-155100732.html">Kling 4.5 Preview 發布新聞稿</a></li>
+<li><a href="https://kling-4-5-ai-animation.vercel.app/">Dan Kieft，Kling 4.5 Is Insane For AI Anime</a></li>
+<li><a href="https://note.com/hylabsaki/n/ncf7401547510?hl=en">Yasue，Kling 4.5 Preview 兩次實測</a></li>
+<li><a href="https://x.com/yohirakun/status/2132287550131748884">YohiraKun 的貼文</a></li>
+<li><a href="https://kling.ai/docs/user-policy">Kling 服務條款（2026-12-18 版）</a>第 4.6、4.7 條</li>
+<li><a href="https://en.wikipedia.org/wiki/Sora_(text-to-video_model)">Sora，維基百科</a></li>
+</ol>
+<p>小晴的範例插畫：用課堂伺服器的 Z-Image-Turbo 生成，2026-12-22。</p>
+</section>
+</main>
+<script src="samples.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
