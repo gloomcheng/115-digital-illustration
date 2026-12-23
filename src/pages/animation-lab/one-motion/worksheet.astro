@@ -1,0 +1,34 @@
+---
+import Layout from '../../../layouts/Layout.astro'
+import '../../../styles/motion-class.css'
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '')
+---
+
+<Layout title="作業卡：一頁只動一件事" description="比較鏡頭機版與 AI 版，寫下你留下哪一版">
+<main class="motion-class worksheet">
+<p class="noprint"><a href={`${base}/animation-lab/one-motion#submit`}>回到一頁只動一件事</a></p>
+<h1>作業卡：一頁只動一件事</h1>
+<p class="noprint">打完字後按列印，選「另存為 PDF」再交。重新整理頁面，字會不見。<br><button type="button" onclick="print()">列印或存成 PDF</button></p>
+<div class="ids"><label>學號<input type="text"></label><label>姓名<input type="text"></label><label>繪本第幾頁<input type="text"></label></div>
+<h2>動手前</h2>
+<label>這一頁的旁白<input type="text"></label>
+<label>只動一件事，那就是<input type="text"></label>
+<label>絕對不能變的兩樣東西<input type="text"></label>
+<h2>兩版比一比</h2>
+<table><thead><tr><th>檢查</th><th>鏡頭機版</th><th>AI 版</th></tr></thead><tbody>
+<tr><td>角色還是同一個人嗎？</td><td><input type="text" aria-label="鏡頭機版：角色"></td><td><input type="text" aria-label="AI 版：角色"></td></tr>
+<tr><td>線條有沒有融化？在第幾秒？</td><td><input type="text" aria-label="鏡頭機版：線條"></td><td><input type="text" aria-label="AI 版：線條"></td></tr>
+<tr><td>動作有沒有幫到旁白？</td><td><input type="text" aria-label="鏡頭機版：旁白"></td><td><input type="text" aria-label="AI 版：旁白"></td></tr>
+<tr><td>花了幾點、等幾分鐘、做幾次？</td><td><input type="text" aria-label="鏡頭機版：成本"></td><td><input type="text" aria-label="AI 版：成本"></td></tr>
+<tr><td>盲選時，同學選了哪一版？</td><td><input type="text" aria-label="鏡頭機版：票數"></td><td><input type="text" aria-label="AI 版：票數"></td></tr>
+</tbody></table>
+<h2>我的決定</h2>
+<label>我留下哪一版？因為畫面上的哪個地方？<textarea></textarea></label>
+<label>另一版為什麼淘汰？<textarea></textarea></label>
+<label>如果客戶付錢，誰會為我選的這一版付錢？為什麼？<textarea></textarea></label>
+<h2>來源紀錄</h2>
+<label>原圖怎麼來的（自己畫，或哪個工具生成）<input type="text"></label>
+<label>影片工具、模型、日期<input type="text"></label>
+</main>
+</Layout>

@@ -31,3 +31,6 @@ pilot/out/
 .playwright-cli/
 .agents/mcp.json
 kilo.jsonc
+
+# 離線版由網站建置時產生
+public/motion-class/*.zip

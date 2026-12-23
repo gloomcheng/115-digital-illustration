@@ -1,0 +1,413 @@
+/* Lesson pages for one-motion, its worksheet and the ComfyUI lookup.
+   Everything is nested so plain element rules never reach the site shell. */
+.motion-class {
+  --coral: #b8402a;
+  --line: #c9d5e3;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 28px;
+  color: var(--color-night);
+  font-size: 20px;
+  line-height: 1.75;
+
+  /* Restore what the global reset removes. */
+  :is(h1, h2, h3) {
+    font-weight: 800;
+  }
+  a:not(.go) {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  ::file-selector-button {
+    margin-right: 10px;
+    padding: 5px 14px;
+    border: 2px solid var(--color-blue);
+    border-radius: 4px;
+    background: #fff;
+    color: var(--color-blue);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  header {
+    padding-top: 56px;
+  }
+  h1 {
+    font-size: clamp(36px, 6vw, 68px);
+    line-height: 1.2;
+    color: var(--color-blue);
+    margin: 8px 0 16px;
+  }
+  h2 {
+    font-size: clamp(28px, 3.6vw, 42px);
+    line-height: 1.3;
+    color: var(--color-blue);
+    margin: 0 0 8px;
+  }
+  h3 {
+    font-size: 23px;
+    color: var(--color-blue);
+    margin: 30px 0 6px;
+  }
+  p {
+    max-width: 40em;
+    margin: 8px 0 14px;
+  }
+  a {
+    color: var(--color-blue);
+  }
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  pre:focus-visible {
+    outline: 3px solid var(--coral);
+    outline-offset: 3px;
+  }
+  .toc {
+    background: var(--color-paper);
+    border-bottom: 2px solid var(--color-blue);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    padding-block: 10px;
+    font-size: 17px;
+  }
+  section {
+    padding: 64px 0 40px;
+    border-bottom: 1px solid var(--line);
+    scroll-margin-top: 9rem;
+  }
+  .line {
+    font-size: 26px;
+    font-weight: 700;
+    background: linear-gradient(transparent 62%, var(--color-sun) 62%);
+    display: inline;
+    line-height: 1.7;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 24px;
+    margin: 22px 0;
+  }
+  .two {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  }
+  figure {
+    margin: 22px 0;
+  }
+  .row figure {
+    margin: 0;
+  }
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+  figcaption {
+    font-size: 17px;
+    line-height: 1.5;
+    padding-top: 6px;
+  }
+  ol {
+    padding-left: 1.4em;
+    max-width: 40em;
+  }
+  li {
+    margin: 4px 0;
+  }
+  .ask {
+    background: var(--color-sky);
+    padding: 16px 22px;
+    margin: 24px 0;
+    max-width: 46em;
+  }
+  .fail b {
+    color: var(--coral);
+  }
+  pre {
+    background: #fff;
+    border: 1px solid var(--line);
+    padding: 16px 20px;
+    white-space: pre-wrap;
+    font: inherit;
+    max-width: 46em;
+    margin: 12px 0;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 18px;
+  }
+  th,
+  td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  tbody th {
+    white-space: nowrap;
+  }
+  .wrap {
+    overflow-x: auto;
+  }
+  .tool {
+    display: grid;
+    grid-template-columns: minmax(0, 1.9fr) minmax(280px, 1fr);
+    gap: 28px;
+    margin: 22px 0;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .tool {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  canvas,
+  video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: var(--color-night);
+    display: block;
+  }
+  form,
+  .builder {
+    font-size: 17px;
+  }
+  label {
+    display: block;
+    margin: 0 0 12px;
+    font-weight: 600;
+  }
+  .check {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  input:not([type="checkbox"]),
+  select,
+  textarea {
+    display: block;
+    width: 100%;
+    font: inherit;
+    font-weight: 400;
+    color: inherit;
+    margin-top: 2px;
+  }
+  input[type="text"],
+  .builder input,
+  select,
+  textarea {
+    border: 1px solid var(--color-blue);
+    background: #fff;
+    padding: 7px 10px;
+    border-radius: 4px;
+  }
+  input[type="range"] {
+    accent-color: var(--color-blue);
+  }
+  .builder {
+    max-width: 46em;
+    margin: 24px 0;
+  }
+  button {
+    font: inherit;
+    font-weight: 700;
+    border: 2px solid var(--color-blue);
+    background: transparent;
+    color: var(--color-blue);
+    padding: 7px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  button.main {
+    background: var(--color-blue);
+    color: #fff;
+  }
+  button:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+  .btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .file {
+    flex: 1 1 260px;
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+  details {
+    margin-bottom: 12px;
+  }
+  .src {
+    font-size: 17px;
+  }
+
+  .go {
+    display: inline-block;
+    background: var(--color-blue);
+    color: #fff;
+    font-weight: 700;
+    padding: 9px 22px;
+    border-radius: 4px;
+  }
+  .answer {
+    max-width: 46em;
+    margin: 16px 0;
+  }
+
+  ol {
+    list-style: decimal;
+  }
+  .src li {
+    scroll-margin-top: 9rem;
+  }
+  @media (min-width: 901px) {
+    .toc {
+      position: sticky;
+      top: 4.6rem;
+      z-index: 40;
+    }
+  }
+  &.finder {
+    .pick {
+      border: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .pick button[aria-pressed="true"] {
+      background: var(--color-blue);
+      color: #fff;
+    }
+    #list {
+      list-style: none;
+      padding: 0;
+      margin: 20px 0;
+    }
+    #list > li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: 6px 28px;
+      padding: 18px 0;
+      border-top: 1px solid var(--line);
+      margin: 0;
+    }
+    #list > li[hidden] {
+      display: none;
+    }
+    #list h3 {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.45;
+    }
+    #list p {
+      margin: 0 0 6px;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+    .tag {
+      font-weight: 700;
+    }
+    .tag.ready {
+      color: #1d6540;
+    }
+    .tag.no-model {
+      color: var(--coral);
+    }
+    .quiz {
+      border-top: 1px solid var(--line);
+      padding: 12px 0;
+      max-width: 46em;
+    }
+    @media (max-width: 760px) {
+      #list > li {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  }
+  &.worksheet {
+    max-width: 800px;
+    padding-block: 28px;
+    font-size: 17px;
+    line-height: 1.5;
+    h1 {
+      font-size: 32px;
+      margin: 0 0 6px;
+    }
+    h2 {
+      font-size: 21px;
+      margin: 20px 0 6px;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 58px;
+    }
+    td input[type="text"] {
+      min-width: 5em;
+    }
+    .ids {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 14px;
+    }
+    table {
+      font-size: 16px;
+    }
+    td,
+    th {
+      padding: 6px 8px;
+    }
+  }
+}
+
+/* Print the worksheet alone on one A4 page. */
+@media print {
+  body:has(.worksheet) {
+    background: #fff;
+  }
+  body:has(.worksheet) > :is(header, footer),
+  .worksheet .noprint {
+    display: none;
+  }
+  .motion-class.worksheet {
+    padding: 0;
+    font-size: 14px;
+    h1 {
+      font-size: 25px;
+    }
+    h2 {
+      font-size: 17px;
+      margin: 9px 0 3px;
+      break-after: avoid;
+    }
+    label {
+      margin-bottom: 4px;
+      line-height: 1.35;
+    }
+    table {
+      font-size: 13px;
+    }
+    td,
+    th {
+      padding: 4px 6px;
+      line-height: 1.3;
+    }
+    textarea {
+      min-height: 34px;
+      height: 34px;
+    }
+    input {
+      padding: 3px 7px;
+    }
+  }
+}

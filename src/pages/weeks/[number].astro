@@ -102,6 +102,20 @@ const imagePath = `${base}/illustrations/${illustration}.webp`
           <h2 class="mt-3 text-3xl font-extrabold tracking-[-.05em] sm:text-4xl">{lesson.title}</h2>
           <p class="mt-5 max-w-3xl text-lg leading-9 text-ink/80">{lesson.intro}</p>
 
+          {lesson.related && (
+            <div class="mt-8">
+              <h3 class="text-xl font-extrabold">這週課堂要打開的頁面</h3>
+              <ul class="mt-3 grid gap-4 md:grid-cols-3">
+                {lesson.related.map((item) => (
+                  <li class="rounded-xl border-2 border-ink bg-sky p-5">
+                    <a href={`${base}${item.href}`} class="ink-link text-lg font-extrabold text-blue underline decoration-2 underline-offset-4">{item.label}</a>
+                    <p class="mt-2 text-sm leading-7">{item.detail}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           {lesson.mapping && (
             <div class="mt-8 overflow-hidden rounded-xl border-2 border-ink">
               <div class="hidden grid-cols-3 gap-5 border-b-2 border-ink bg-sun px-5 py-3 font-mono text-xs font-bold tracking-[.12em] md:grid">

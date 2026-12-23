@@ -1,6 +1,9 @@
 ---
 import { animationChain, animationSources, animationTools, lineSpecs } from '../data/animation'
 import Layout from '../layouts/Layout.astro'
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '')
+const linkCls = 'ink-link font-bold text-blue underline decoration-2 underline-offset-4'
 ---
 
 <Layout title="動圖怎麼做" description="從一張小貼圖開始，學會把 PNG 變成 LINE APNG">
@@ -51,6 +54,15 @@ import Layout from '../layouts/Layout.astro'
             <aside class="animation-test-panel rounded-2xl border-2 border-ink bg-[#ffd7cc] p-7"><p class="font-mono text-xs font-bold tracking-[.16em]">先做最小版本</p><h3 class="mt-4 text-2xl font-extrabold">先做一張「收到」</h3><ol class="mt-6 grid gap-4 text-sm leading-7"><li><span class="font-mono font-bold text-blue">01</span> 寫出使用情境：對方傳來檔案，我要回覆收到。</li><li><span class="font-mono font-bold text-blue">02</span> 固定角色，只讓手臂和眼睛動。</li><li><span class="font-mono font-bold text-blue">03</span> 先做 5 格 PNG，不要一開始就做 24 張。</li><li><span class="font-mono font-bold text-blue">04</span> 第一格單獨看，還是要像「收到」。</li></ol><p class="mt-6 border-t border-ink/20 pt-5 text-sm font-bold leading-7">先把 5 格做通，再決定要不要擴成 24 張。</p></aside>
           </div>
         </div>
+      </section>
+
+      <section class="mt-20">
+        <h2 class="text-4xl font-extrabold tracking-[-.06em] sm:text-5xl">讓一頁繪本動起來</h2>
+        <p class="mt-5 max-w-3xl text-lg leading-8">貼圖動的是角色的手。繪本的一頁，先決定只動哪一件事。</p>
+        <ul class="mt-6 grid gap-4 md:grid-cols-2">
+          <li class="rounded-xl border-2 border-ink bg-sky p-5"><a href={`${base}/animation-lab/one-motion`} class={`${linkCls} text-xl`}>一頁只動一件事</a><p class="mt-2 leading-7">用鏡頭機做一版，用 Flow 做一版，盲選之後留下一版。</p></li>
+          <li class="rounded-xl border-2 border-ink bg-sky p-5"><a href={`${base}/animation-lab/one-motion#kling`} class={`${linkCls} text-xl`}>Kling 4.5：七個範例與評價</a><p class="mt-2 leading-7">一支一支看好在哪、哪裡壞，再看說話的人是誰。</p></li>
+        </ul>
       </section>
 
       <section class="mt-20 border-t-2 border-ink/15 pt-8"><div class="flex flex-wrap items-baseline justify-between gap-4"><h2 class="text-2xl font-extrabold">規格會更新，送出前請再看一次</h2><span class="font-mono text-xs text-blue">最後核對 2026-09-10</span></div><div class="mt-5 flex flex-wrap gap-x-6 gap-y-3">{animationSources.map((source) => <a class="ink-link font-mono text-xs text-blue" href={source.url} target="_blank" rel="noreferrer">{source.label} ↗</a>)}</div></section>

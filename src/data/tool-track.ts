@@ -86,6 +86,8 @@ export interface ToolLesson {
   promptPairs?: boolean
   steps: ToolStep[]
   deliverable: string
+  /** 同一週要接著打開的課堂頁面 */
+  related?: { href: string; label: string; detail: string }[]
   pitfalls?: boolean
   numbers?: boolean
   anatomy?: boolean
@@ -758,6 +760,23 @@ export const toolLessons: ToolLesson[] = [
     ],
     deliverable:
       '空間條件表（消失點、地平線、前中後景）、兩種場景版本、Frames 3 秒微動態影片、純手繪路線首尾稿與修錯紀錄。',
+    related: [
+      {
+        href: '/animation-lab/one-motion',
+        label: '一頁只動一件事',
+        detail: '同一張圖做兩版：鏡頭機不用 AI，Flow 用 AI。盲選之後留下一版，再填作業卡。',
+      },
+      {
+        href: '/animation-lab/one-motion#kling',
+        label: 'Kling 4.5：七個範例與評價',
+        detail: '看別人做的影片，說出好在哪、哪裡壞，再看說話的人是誰。',
+      },
+      {
+        href: '/tool-lab/comfyui-finder',
+        label: '我想做到……要用什麼？',
+        detail: '起始圖還要改，卻不知道 ComfyUI 要用哪個功能，就從這張表查。',
+      },
+    ],
     pitfalls: true,
     sources: true,
   },

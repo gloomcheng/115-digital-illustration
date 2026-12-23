@@ -1,0 +1,119 @@
+---
+import { finderItems, finderStatus } from '../../data/comfy-finder'
+import Layout from '../../layouts/Layout.astro'
+import '../../styles/motion-class.css'
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '')
+const files = `${base}/motion-class`
+---
+
+<Layout title="我想做到……要用什麼？" description="從你想做的事，反過來查 ComfyUI 要用哪個功能">
+<main class="motion-class finder">
+<header>
+<p><a href={`${base}/tool-lab/comfyui`}>ComfyUI 六個密技</a>　<a href={`${base}/animation-lab/one-motion`}>一頁只動一件事</a></p>
+<h1>我想做到……要用什麼？</h1>
+<p>ComfyUI 難的地方，常常是不知道「我要的效果」在裡面叫什麼。所以這張表反過來查：從你想做的事開始。</p>
+</header>
+<nav class="toc" aria-label="本頁目錄"><a href="#three">先問三題</a><a href="#find">反查表</a><a href="#quiz">客戶這樣說</a><a href="#ask">表裡沒有</a></nav>
+
+<section id="three">
+<h2>先問自己三題，不要先找節點</h2>
+<div class="wrap"><table>
+<thead><tr><th>問題</th><th>你的答案</th><th>在 ComfyUI 裡就是</th></tr></thead><tbody>
+<tr><td rowspan="3"><b>① 我手上有什麼？</b></td><td>只有一句話</td><td>空白畫布，從密技 1 開始</td></tr>
+<tr><td>草圖或照片</td><td>載入圖片，從密技 3 開始</td></tr>
+<tr><td>快完成的圖</td><td>載入圖片，從密技 4 開始</td></tr>
+<tr><td rowspan="2"><b>② 我要改多少？</b></td><td>整張都可以變</td><td>改句子，或換種子</td></tr>
+<tr><td>只改一小塊</td><td>遮罩：塗到的地方才會變</td></tr>
+<tr><td rowspan="3"><b>③ 什麼不能變？</b></td><td>構圖</td><td>密技 3：<code>denoise</code> 0.60 連人物都留住，0.85 只留大致位置</td></tr>
+<tr><td>大致的畫面</td><td>鎖住種子，密技 2</td></tr>
+<tr><td>角色的樣子</td><td>共用一張角色卡，密技 5</td></tr>
+</tbody></table></div>
+<h3>同一張圖，要它「下大雪」</h3>
+<div class="row"><figure><img src={`${files}/img/t3-orig.webp`} width="1000" height="563" alt="晴天的老門口，穿黃雨衣的小女孩站在門中間"><figcaption>原圖</figcaption></figure><figure><img src={`${files}/img/t3-60.webp`} width="1000" height="563" alt="同一個門口與小女孩，屋簷和地上多了薄雪"><figcaption>密技 3，0.60：人和門都在，雪很薄</figcaption></figure><figure><img src={`${files}/img/t3-85.webp`} width="1000" height="563" alt="積雪很深，但小女孩變大，門和牆都換了"><figcaption>密技 3，0.85：雪很夠，人和門都換了</figcaption></figure></div>
+<div class="ask"><b>想一想：</b>客戶說「下雪，但人不要變」。你會交哪一張？</div>
+</section>
+<section id="find">
+<h2>反查表</h2>
+<label>用你自己的話找<input type="text" id="q" placeholder="例如：手、背景、下雪、放大、動"></label>
+<fieldset class="pick" id="filters" aria-label="篩選"><button type="button" data-status="" aria-pressed="true">全部</button>{Object.entries(finderStatus).map(([status, label]) => <button type="button" data-status={status} aria-pressed="false">{label}</button>)}</fieldset>
+<p id="count" role="status">{`找到 ${finderItems.length} 個`}</p>
+<ul id="list">
+{finderItems.map((item) => <li data-status={item.status} data-text={[item.want, item.use, item.key, item.node, item.keywords].join(' ').toLowerCase()}><h3>{item.want}</h3><div><p class={`tag ${item.status}`}>{finderStatus[item.status]}</p><p>用：{item.href ? <a href={`${base}${item.href}`}>{item.use}</a> : <b>{item.use}</b>}</p><p>{item.key}</p>{item.node && <p>它的名字：<code>{item.node}</code></p>}</div></li>)}
+</ul>
+</section>
+<section id="quiz">
+<h2>客戶這樣說，你開哪一個？</h2>
+<p>先和旁邊的人說出答案，再打開。</p>
+<details class="quiz"><summary>「天氣改成下雪，其他盡量不要動。」</summary><p>密技 2。鎖住種子，只改天氣那個詞。畫面還是會小幅移動，所以要先告訴客戶。如果圖不是你生成的，就沒有種子可以鎖，改用密技 3，看 0.60 那張。</p></details>
+<details class="quiz"><summary>「都很好，只有左手怪怪的。」</summary><p>密技 4。只塗左手。整張重抽的話，原本好的地方也會不見。</p></details>
+<details class="quiz"><summary>「樹要在左邊，房子在右邊，小小的。」</summary><p>密技 3。位置用畫的，比用寫的快。</p></details>
+<details class="quiz"><summary>「書名幫我放在圖上。」</summary><p>不要用 ComfyUI。用 Canva 或排版軟體加字，之後才改得動。</p></details>
+</section>
+<section id="ask">
+<h2>表裡沒有？讓 AI 幫你翻譯</h2>
+<p>把想做的事填進去，貼給 ChatGPT、Claude 或 Gemini。它可能會說錯，所以指令裡先講清楚這台電腦有什麼。</p>
+<div class="builder">
+<label>我手上有<input type="text" id="a1" value="一張畫好的小女孩插畫"></label>
+<label>我想變成<input type="text" id="a2" value="同一張圖，但是晚上"></label>
+<label>不能變的是<input type="text" id="a3" value="小女孩的臉和站的位置"></label>
+<pre id="askout"></pre>
+<button type="button" id="askcopy">複製</button> <span id="askok" role="status"></span></div>
+<h3>拿到答案後，檢查兩件事</h3>
+<ol><li>在畫布空白處按兩下，搜尋它說的節點。找不到，就是它說錯了，或這台沒有。</li><li>節點找到了，但模型的選單是空的，就是<b>有工具、沒材料</b>。換一個做法，或問老師。</li></ol>
+</section>
+</main>
+<script is:inline>
+;(() => {
+const $ = (id) => document.getElementById(id)
+const rows = [...$('list').children]
+const buttons = [...$('filters').children]
+let filter = ''
+function render() {
+  const words = $('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean)
+  let hits = 0
+  for (const row of rows) {
+    const show = (!filter || row.dataset.status === filter) && words.every((w) => row.dataset.text.includes(w))
+    row.hidden = !show
+    if (show) hits += 1
+  }
+  $('count').textContent = hits ? `找到 ${hits} 個` : '沒有找到。換個說法，或往下用「讓 AI 幫你翻譯」。'
+}
+for (const button of buttons) button.onclick = () => {
+  filter = button.dataset.status
+  for (const other of buttons) other.setAttribute('aria-pressed', String(other === button))
+  render()
+}
+$('q').oninput = render
+render()
+
+function ask() {
+  $('askout').textContent = `我是設計系學生，用 ComfyUI 0.47。請用繁體中文、白話回答。
+我手上有：${$('a1').value}
+我想變成：${$('a2').value}
+不能變的是：${$('a3').value}
+
+這台只有 Z-Image-Turbo（z_image_turbo_bf16、qwen_3_4b、ae），跑 8 步、cfg 1。沒有自訂節點，也沒有 LoRA、ControlNet、放大、去背和影片模型。
+
+請依序告訴我：
+1. 這個做法在 ComfyUI 裡叫什麼，用一句話解釋。
+2. 只用內建節點能不能做到。不能就直接說不能，並建議別的工具。
+3. 能做到的話，要加哪幾個節點、接在哪裡、只要改哪一格。
+4. 最可能失敗在哪裡，我要看畫面的什麼地方。
+不確定的節點名稱請標明「不確定」，不要編。`
+  $('askok').textContent = ''
+}
+for (const id of ['a1', 'a2', 'a3']) $(id).oninput = ask
+ask()
+$('askcopy').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText($('askout').textContent)
+    $('askok').textContent = '複製好了'
+  } catch {
+    getSelection().selectAllChildren($('askout'))
+    $('askok').textContent = '已選取，請按 Ctrl+C 或 ⌘C'
+  }
+}
+})()
+</script>
+</Layout>

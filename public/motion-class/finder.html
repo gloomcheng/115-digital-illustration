@@ -1,75 +1,11 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>我想做到……要用什麼？｜ComfyUI 反查表</title>
-<link rel="stylesheet" href="style.css">
-<style>
-.pick{border:0;padding:0;display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
-.pick button[aria-pressed=true]{background:var(--ink);color:#fff}
-#list{list-style:none;padding:0;max-width:none;margin:20px 0}
-#list>li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:6px 28px;padding:18px 0;border-top:1px solid var(--line);margin:0}
-@media (max-width:760px){#list>li{grid-template-columns:minmax(0,1fr)}}
-#list h3{margin:0;font-size:22px;line-height:1.45}
-#list p{margin:0 0 6px;font-size:18px;line-height:1.6}
-.tag{font-weight:700;font-size:17px}
-.tag.ok{color:#1d6540}.tag.no{color:var(--coral)}.tag.other{color:var(--ink)}
-code{font-size:.92em}
-.quiz{border-top:1px solid var(--line);padding:12px 0;max-width:46em}
-</style>
+<meta charset="utf-8">
+<title>這一頁搬家了</title>
+<link rel="canonical" href="https://gloomcheng.github.io/115-digital-illustration/tool-lab/comfyui-finder/">
+<script>location.replace(`../tool-lab/comfyui-finder/${location.hash}`)</script>
+<noscript><meta http-equiv="refresh" content="0; url=../tool-lab/comfyui-finder/"></noscript>
 </head>
-<body>
-<header>
-<p><a href="index.html">一頁只動一件事</a></p>
-<h1>我想做到……要用什麼？</h1>
-<p>ComfyUI 難的地方，常常是不知道「我要的效果」在裡面叫什麼。所以這張表反過來查：從你想做的事開始。</p>
-</header>
-<nav aria-label="本頁目錄"><a href="#three">先問三題</a><a href="#find">反查表</a><a href="#quiz">客戶這樣說</a><a href="#ask">表裡沒有</a></nav>
-<main>
-<section id="three">
-<h2>先問自己三題，不要先找節點</h2>
-<div class="wrap"><table>
-<thead><tr><th>問題</th><th>你的答案</th><th>在 ComfyUI 裡就是</th></tr></thead><tbody>
-<tr><td rowspan="3"><b>① 我手上有什麼？</b></td><td>只有一句話</td><td>空白畫布，從密技 1 開始</td></tr>
-<tr><td>草圖或照片</td><td>載入圖片，從密技 3 開始</td></tr>
-<tr><td>快完成的圖</td><td>載入圖片，從密技 4 開始</td></tr>
-<tr><td rowspan="2"><b>② 我要改多少？</b></td><td>整張都可以變</td><td>改句子，或換種子</td></tr>
-<tr><td>只改一小塊</td><td>遮罩：塗到的地方才會變</td></tr>
-<tr><td rowspan="3"><b>③ 什麼不能變？</b></td><td>構圖</td><td>密技 3：<code>denoise</code> 0.60 連人物都留住，0.85 只留大致位置</td></tr>
-<tr><td>大致的畫面</td><td>鎖住種子，密技 2</td></tr>
-<tr><td>角色的樣子</td><td>共用一張角色卡，密技 5</td></tr>
-</tbody></table></div>
-<h3>同一張圖，要它「下大雪」</h3>
-<div class="row"><figure><img src="img/t3-orig.webp" width="1000" height="563" alt="晴天的老門口，穿黃雨衣的小女孩站在門中間"><figcaption>原圖</figcaption></figure><figure><img src="img/t3-60.webp" width="1000" height="563" alt="同一個門口與小女孩，屋簷和地上多了薄雪"><figcaption>密技 3，0.60：人和門都在，雪很薄</figcaption></figure><figure><img src="img/t3-85.webp" width="1000" height="563" alt="積雪很深，但小女孩變大，門和牆都換了"><figcaption>密技 3，0.85：雪很夠，人和門都換了</figcaption></figure></div>
-<div class="ask"><b>想一想：</b>客戶說「下雪，但人不要變」。你會交哪一張？</div>
-</section>
-<section id="find">
-<h2>反查表</h2>
-<label>用你自己的話找<input type="text" id="q" placeholder="例如：手、背景、下雪、放大、動"></label>
-<fieldset class="pick" id="filters" aria-label="篩選"></fieldset>
-<p id="count" role="status"></p>
-<ul id="list"></ul>
-</section>
-<section id="quiz">
-<h2>客戶這樣說，你開哪一個？</h2>
-<p>先和旁邊的人說出答案，再打開。</p>
-<details class="quiz"><summary>「天氣改成下雪，其他盡量不要動。」</summary><p>密技 2。鎖住種子，只改天氣那個詞。畫面還是會小幅移動，所以要先告訴客戶。如果圖不是你生成的，就沒有種子可以鎖，改用密技 3，看 0.60 那張。</p></details>
-<details class="quiz"><summary>「都很好，只有左手怪怪的。」</summary><p>密技 4。只塗左手。整張重抽的話，原本好的地方也會不見。</p></details>
-<details class="quiz"><summary>「樹要在左邊，房子在右邊，小小的。」</summary><p>密技 3。位置用畫的，比用寫的快。</p></details>
-<details class="quiz"><summary>「書名幫我放在圖上。」</summary><p>不要用 ComfyUI。用 Canva 或排版軟體加字，之後才改得動。</p></details>
-</section>
-<section id="ask">
-<h2>表裡沒有？讓 AI 幫你翻譯</h2>
-<p>把想做的事填進去，貼給 ChatGPT、Claude 或 Gemini。它可能會說錯，所以指令裡先講清楚這台電腦有什麼。</p>
-<div class="builder">
-<label>我手上有<input type="text" id="a1" value="一張畫好的小女孩插畫"></label>
-<label>我想變成<input type="text" id="a2" value="同一張圖，但是晚上"></label>
-<label>不能變的是<input type="text" id="a3" value="小女孩的臉和站的位置"></label>
-<pre id="askout"></pre>
-<button type="button" id="askcopy">複製</button> <span id="askok" role="status"></span></div>
-<h3>拿到答案後，檢查兩件事</h3>
-<ol><li>在畫布空白處按兩下，搜尋它說的節點。找不到，就是它說錯了，或這台沒有。</li><li>節點找到了，但模型的選單是空的，就是<b>有工具、沒材料</b>。換一個做法，或問老師。</li></ol>
-</section>
-</main>
-<script src="finder.js"></script>
-</body></html>
+<body><p>這一頁搬家了：<a href="../tool-lab/comfyui-finder/">打開新頁面</a></p></body>
+</html>

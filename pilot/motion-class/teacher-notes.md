@@ -1,16 +1,16 @@
 # 老師流程卡：一頁只動一件事
 
-投影頁：`public/motion-class/index.html`，直接用 Chrome 打開就能用，不需要網路。
-ComfyUI 反查表：`public/motion-class/finder.html`，給「不知道要用哪個功能」的同學。
-作業卡：`public/motion-class/worksheet.html`；印好的版本是 `worksheet.pdf`。
-練習圖：`practice-images/`，給沒帶圖的同學。
+投影頁：https://gloomcheng.github.io/115-digital-illustration/animation-lab/one-motion/ ，從第 14 週和「動圖怎麼做」都進得來。原始檔是 `src/pages/animation-lab/one-motion.astro`。沒有網路時，用離線版。
+ComfyUI 反查表：https://gloomcheng.github.io/115-digital-illustration/tool-lab/comfyui-finder/ ，給「不知道要用哪個功能」的同學。
+作業卡：https://gloomcheng.github.io/115-digital-illustration/animation-lab/one-motion/worksheet/ ；印好的版本是 `public/motion-class/worksheet.pdf`。
+練習圖：`public/motion-class/practice-images/`，離線版裡叫「練習圖」，給沒帶圖的同學。
 
 ## 上課前 15 分鐘
 
 1. 用一個**免費學生帳號**登入 Flow，記下點數，用練習圖跑一段。之前的實測是付費帳號，免費帳號還沒測過。
 2. 有 Kling 付費帳號的話，先跑好示範片段並下載。沒有也沒關係，第 6 段有公開的 45 秒對照影片。影片在 YouTube 和 Higgsfield，每一支都先打開試播一次。範例 7 的主題是和想念的媽媽視訊，播放前先看過，再決定要不要在課堂上放。
 3. 投影頁按一次「存成影片」，確認教室電腦可以下載。
-4. 請學生按課程頁最上面的「下載離線版」。解壓縮後，用 Chrome 打開 `index.html`。檔案在 `public/motion-class/motion-class.zip`。
+4. 請學生按課程頁最上面的「下載離線版」。解壓縮後，用 Chrome 打開 `index.html`。這個檔案由 `bun run build` 自動產生，不用自己打包。
 5. 密技 2 已還原成原版。被擴充的那份另存為「密技2-課堂擴充版-20261222」，在同一個工作流程清單裡。
 
 Kling 示範指令（和 Flow 用同一張 `p2-gate.png`、都不要聲音）：
@@ -44,7 +44,7 @@ Kling 示範指令（和 Flow 用同一張 `p2-gate.png`、都不要聲音）：
 | Flow 太多人用 | 每組只送一段，其他人先寫判斷標準 |
 | Flow 不能登入或沒點數 | 用老師帳號跑好的一段，全班一起盲選 |
 | 教室沒網路 | 鏡頭機和盲選台照常。做「推近」和「拉遠」兩版來比較 |
-| 學生沒帶圖 | 用鏡頭機的範例圖，或 `practice-images/` |
+| 學生沒帶圖 | 用鏡頭機的範例圖，或離線版裡的「練習圖」 |
 | 影片存成 webm | 電腦版 Chrome 可以播放。要剪輯時再轉成 mp4 |
 
 ## GPU 伺服器：明天不裝新模型
